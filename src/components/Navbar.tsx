@@ -177,10 +177,7 @@ export default function Navbar() {
             menuOpen ? " is-menu-open is-esc" : ""
           }`}
           style={{
-            background: "transparent",
             border: "none",
-            padding: 0,
-            color: "#ffffff",
           }}
         >
           <div className="overflow-hidden is-menu">

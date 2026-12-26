@@ -462,34 +462,37 @@ textarea:focus-visible {
   overflow: clip;
 }
 
-/* Menu button high-contrast white pill & icon on hero */
+/* Hide mobile floating bottom navbar until user scrolls past hero top (matches IX2 a-113/a-114) */
+@media screen and (max-width: 991px) {
+  .nav-bottom-container:not(.scrolled) {
+    transform: translate3d(0, 120%, 0);
+  }
+  .nav-bottom-container.scrolled {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Restore crisp white pill and black text/icon on menu button (matching original Webflow) */
 .navbar-menu-wrap {
-  color: #ffffff;
+  background-color: #ffffff;
+  color: #000000;
+  border-radius: 100vw;
 }
 
 .navbar-menu-wrap .menu-text {
-  color: #ffffff;
-}
-
-.navbar-menu-wrap .hamburger-lottie svg path,
-.navbar-menu-wrap .hamburger-lottie svg rect {
-  stroke: #ffffff !important;
-  fill: #ffffff !important;
-}
-
-.navbar-menu-wrap.is-menu-open .menu-text {
   color: #000000;
 }
 
-.navbar-menu-wrap.is-menu-open .hamburger-lottie svg path,
-.navbar-menu-wrap.is-menu-open .hamburger-lottie svg rect {
-  stroke: #000000 !important;
-  fill: #000000 !important;
+/* Ensure crisp white circular slider arrows on desktop hero card; transparent on mobile */
+@media screen and (min-width: 768px) {
+  .splide__arrow.thumbnail-arrow-slider {
+    background-color: #ffffff;
+  }
 }
 
-/* Prevent floating bottom navbar from overlapping hero card button on mobile */
 @media screen and (max-width: 767px) {
-  .hero-slider-container {
-    padding-bottom: 7.5em;
+  .splide__arrow.thumbnail-arrow-slider {
+    background-color: transparent;
+    border: none;
   }
 }

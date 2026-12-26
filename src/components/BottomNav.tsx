@@ -186,7 +186,7 @@ export default function BottomNav() {
           className={`circle-icon-wrapper is-subject add-no-scroll${
             drawerOpen ? " is-esc" : ""
           }`}
-          style={{ border: "none", padding: 0 }}
+          style={{ background: "transparent", border: "none", padding: 0 }}
         >
           <img src={assetPath("/images/care.svg")} alt="Care" className="circle-icon" />
         </button>

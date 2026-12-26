@@ -51,37 +51,62 @@ export default function HeroSection() {
     main.mount();
     thumbnails.mount();
 
-    // Hero load animation (after page transition curtain starts clearing)
+    // Hero load animation (matching Webflow IX2 a-90 + a-7 initial desktop offset)
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        sliderContainerRef.current,
-        { opacity: 0, y: "10vh" },
-        { opacity: 1, y: 0, duration: 1.1, delay: 1.75, ease: "power3.out" }
-      );
+      const mm = gsap.matchMedia();
 
-      gsap.fromTo(
-        heroSectionRef.current,
-        { height: "110vh" },
-        { height: "100vh", duration: 1.0, delay: 1.7, ease: "power3.out" }
-      );
+      mm.add("(min-width: 992px)", () => {
+        gsap.fromTo(
+          sliderContainerRef.current,
+          { opacity: 0, y: "10vh" },
+          {
+            opacity: 1,
+            y: "-4vh",
+            duration: 1.1,
+            delay: 1.75,
+            ease: "power3.out",
+          }
+        );
 
-      // Scroll-driven thumbnail parallax & scale (IX2 a-7)
-      const scrollTl = gsap.timeline({
-        scrollTrigger: {
-          trigger: heroSectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.8,
-        },
+        gsap.fromTo(
+          heroSectionRef.current,
+          { height: "110vh" },
+          {
+            height: "92vh",
+            duration: 1.0,
+            delay: 1.7,
+            ease: "power3.out",
+            clearProps: "height",
+          }
+        );
+
+        // Scroll-driven thumbnail parallax & scale (IX2 a-7)
+        const scrollTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: heroSectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.8,
+          },
+        });
+
+        scrollTl
+          .fromTo(
+            sliderContainerRef.current,
+            { y: "-4vh", scale: 1 },
+            { y: "-4vh", scale: 0.9, ease: "none" },
+            0
+          )
+          .to(shadowRef.current, { opacity: 0.25, ease: "none" }, 0);
       });
 
-      scrollTl
-        .to(
+      mm.add("(max-width: 991px)", () => {
+        gsap.fromTo(
           sliderContainerRef.current,
-          { y: "-4vh", scale: 0.9, ease: "none" },
-          0
-        )
-        .to(shadowRef.current, { opacity: 0.25, ease: "none" }, 0);
+          { opacity: 0, y: "6vh" },
+          { opacity: 1, y: 0, duration: 0.9, delay: 1.65, ease: "power3.out" }
+        );
+      });
     }, heroSectionRef);
 
     return () => {
@@ -133,7 +158,6 @@ export default function HeroSection() {
               type="button"
               aria-label="Previous slide"
               className="splide__arrow splide__arrow--prev thumbnail-arrow-slider is-prev"
-              style={{ background: "transparent", border: "none" }}
             >
               <img
                 src={assetPath("/images/thumbnail-left-arrow.svg")}
@@ -145,7 +169,6 @@ export default function HeroSection() {
               type="button"
               aria-label="Next slide"
               className="splide__arrow splide__arrow--next thumbnail-arrow-slider is-next"
-              style={{ background: "transparent", border: "none" }}
             >
               <img
                 src={assetPath("/images/thumbnail-right-arrow.svg")}
