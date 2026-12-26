@@ -9,6 +9,7 @@ import {
   MEGA_MENU_LINKS,
   SOCIAL_LINKS,
 } from "@/data/siteData";
+import { assetPath } from "@/lib/assetPath";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,7 +28,7 @@ export default function Navbar() {
       renderer: "svg",
       loop: false,
       autoplay: false,
-      path: "/lottie/menu.json",
+      path: assetPath("/lottie/menu.json"),
     });
     lottieAnimRef.current = anim;
 
@@ -159,7 +160,7 @@ export default function Navbar() {
           className="navbar-logo-wrap w-nav-brand w--current"
         >
           <img
-            src="/images/white-logo.svg"
+            src={assetPath("/images/white-logo.svg")}
             width={98}
             alt="SOUL Church"
             className="navbar-logo"

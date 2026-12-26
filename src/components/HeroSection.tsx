@@ -5,6 +5,7 @@ import Splide from "@splidejs/splide";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HERO_SLIDES } from "@/data/siteData";
+import { assetPath } from "@/lib/assetPath";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -135,7 +136,7 @@ export default function HeroSection() {
               style={{ background: "transparent", border: "none" }}
             >
               <img
-                src="/images/thumbnail-left-arrow.svg"
+                src={assetPath("/images/thumbnail-left-arrow.svg")}
                 alt="Previous"
                 className="splide-arrow_img"
               />
@@ -147,7 +148,7 @@ export default function HeroSection() {
               style={{ background: "transparent", border: "none" }}
             >
               <img
-                src="/images/thumbnail-right-arrow.svg"
+                src={assetPath("/images/thumbnail-right-arrow.svg")}
                 alt="Next"
                 className="splide-arrow_img"
               />
@@ -165,16 +166,16 @@ export default function HeroSection() {
               loop
               muted
               playsInline
-              poster="/images/hero-video-poster.jpg"
+              poster={assetPath("/images/hero-video-poster.jpg")}
               style={{
-                backgroundImage: "url(/images/hero-video-poster.jpg)",
+                backgroundImage: `url(${assetPath("/images/hero-video-poster.jpg")})`,
                 objectFit: "cover",
                 width: "100%",
                 height: "100%",
               }}
             >
-              <source src="/videos/hero-bg.mp4" type="video/mp4" />
-              <source src="/videos/hero-bg.webm" type="video/webm" />
+              <source src={assetPath("/videos/hero-bg.mp4")} type="video/mp4" />
+              <source src={assetPath("/videos/hero-bg.webm")} type="video/webm" />
             </video>
           </div>
 

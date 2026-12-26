@@ -9,6 +9,7 @@ import {
   SUBJECT_FORMS,
   type SubjectFormItem,
 } from "@/data/siteData";
+import { assetPath } from "@/lib/assetPath";
 
 const MARQUEE_REPEATS = 6;
 
@@ -116,7 +117,7 @@ export default function BottomNav() {
                 watch online
               </div>
               <img
-                src="/images/polygon.svg"
+                src={assetPath("/images/polygon.svg")}
                 alt=""
                 className="polygon-icon"
               />
@@ -164,12 +165,12 @@ export default function BottomNav() {
           <div className="text_nav-bottom">Scroll down</div>
           <div className="scrol-down-icon">
             <img
-              src="/images/scroll-down-arrow.svg"
+              src={assetPath("/images/scroll-down-arrow.svg")}
               alt=""
               className="scroll-down-icon is-2"
             />
             <img
-              src="/images/scroll-down-arrow.svg"
+              src={assetPath("/images/scroll-down-arrow.svg")}
               alt=""
               className="scroll-down-icon is-1"
             />
@@ -187,7 +188,7 @@ export default function BottomNav() {
           }`}
           style={{ border: "none", padding: 0 }}
         >
-          <img src="/images/care.svg" alt="Care" className="circle-icon" />
+          <img src={assetPath("/images/care.svg")} alt="Care" className="circle-icon" />
         </button>
 
         {/* Map & Video Quick Icons */}
@@ -199,7 +200,7 @@ export default function BottomNav() {
             aria-label="Open location in Google Maps"
             className="circle-icon-wrapper is-map w-inline-block"
           >
-            <img src="/images/map.svg" alt="Map" className="circle-icon" />
+            <img src={assetPath("/images/map.svg")} alt="Map" className="circle-icon" />
           </a>
           <a
             href={CONTACT_INFO.watchOnlineUrl}
@@ -209,7 +210,7 @@ export default function BottomNav() {
             className="circle-icon-wrapper is-video w-inline-block"
           >
             <img
-              src="/images/video-icon.svg"
+              src={assetPath("/images/video-icon.svg")}
               alt="Video"
               className="circle-icon"
             />

@@ -7,6 +7,7 @@ import {
   FOOTER_LINKS,
   FOOTER_MEDIA_LINKS,
 } from "@/data/siteData";
+import { assetPath } from "@/lib/assetPath";
 
 export default function Footer() {
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
@@ -27,7 +28,7 @@ export default function Footer() {
             className="footer-logo-wrapper w-inline-block w--current"
           >
             <img
-              src="/images/black-logo.svg"
+              src={assetPath("/images/black-logo.svg")}
               loading="lazy"
               alt="SOUL Church"
               className="footer-logo"
@@ -74,7 +75,7 @@ export default function Footer() {
                   >
                     <div>{link.label}</div>
                     <img
-                      src="/images/footer-arrow.svg"
+                      src={assetPath("/images/footer-arrow.svg")}
                       loading="lazy"
                       alt=""
                       className="arrow-icon"

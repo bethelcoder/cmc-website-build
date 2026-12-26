@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/assetPath";
+
 export interface HeroSlide {
   id: string;
   title: string;
@@ -40,9 +42,9 @@ export const SITE_META = {
   title: "SOUL Church",
   description:
     "SOUL Church is a vibrant and friendly church in the beautiful city of Norwich. We love Jesus and we love people. We'd love to see you here soon!",
-  ogImage: "/images/og-image.jpg",
-  favicon: "/images/favicon.png",
-  webclip: "/images/webclip.png",
+  ogImage: assetPath("/images/og-image.jpg"),
+  favicon: assetPath("/images/favicon.png"),
+  webclip: assetPath("/images/webclip.png"),
 };
 
 export const CONTACT_INFO = {
@@ -64,25 +66,25 @@ export const SOCIAL_LINKS = [
   {
     name: "Facebook",
     href: "https://www.facebook.com/soulchurchuk/",
-    icon: "/images/facebook.svg",
+    icon: assetPath("/images/facebook.svg"),
     iconClass: "is-facebook",
   },
   {
     name: "Instagram",
     href: "https://www.instagram.com/soulchurchuk/",
-    icon: "/images/instagram.svg",
+    icon: assetPath("/images/instagram.svg"),
     iconClass: "is-instagram",
   },
   {
     name: "Youtube",
     href: "https://www.youtube.com/channel/UCpsb1Tl-wBUiC5F_UozWUsg",
-    icon: "/images/youtube.svg",
+    icon: assetPath("/images/youtube.svg"),
     iconClass: "is-youtube",
   },
   {
     name: "Twitter",
     href: "https://twitter.com/SoulChurchUK",
-    icon: "/images/twitter.svg",
+    icon: assetPath("/images/twitter.svg"),
     iconClass: "is-twitter",
   },
 ];
@@ -104,7 +106,7 @@ export const HERO_SLIDES: HeroSlide[] = [
       "Our 7-week discipleship course is back – if you are new to faith, this is for you! Starting 21st May",
     buttonLabel: "Sign Up",
     buttonHref: "https://soul.churchsuite.com/events/blnt9kkn",
-    image: "/images/hero-image-02.jpg",
+    image: assetPath("/images/hero-image-02.jpg"),
   },
   {
     id: "fundraiser-kit",
@@ -114,7 +116,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     buttonLabel: "Get the guide",
     buttonHref:
       "https://www.dropbox.com/s/3ljy9juk0tvq09f/SOULFundraisingtoolkit23.pdf?dl=0",
-    image: "/images/hero-image-01.jpg",
+    image: assetPath("/images/hero-image-01.jpg"),
   },
   {
     id: "open-home-23",
@@ -199,7 +201,7 @@ export const SUBJECT_FORMS: SubjectFormItem[] = [
 export const WELCOME_CONTENT = {
   heading: "Welcome Home",
   body: "SOUL Church is a vibrant and friendly church in the beautiful city of Norwich. We love Jesus and we love people. We'd love to see you here soon!",
-  image: "/images/soul-church-auditorium.webp",
+  image: assetPath("/images/soul-church-auditorium.webp"),
   imageAlt: "SOUL Church Auditorium",
 };
 

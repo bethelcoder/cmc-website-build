@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Splide from "@splidejs/splide";
 import { HOW_WE_DO_CHURCH_CARDS } from "@/data/siteData";
+import { assetPath } from "@/lib/assetPath";
 
 export default function HowWeDoChurchSection() {
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -96,7 +97,7 @@ export default function HowWeDoChurchSection() {
               className="splide__arrow splide__arrow--prev"
               style={{ background: "transparent", border: "none", padding: 0 }}
             >
-              <img src="/images/left-arrow.svg" alt="Previous" />
+              <img src={assetPath("/images/left-arrow.svg")} alt="Previous" />
             </button>
             <button
               type="button"
@@ -104,7 +105,7 @@ export default function HowWeDoChurchSection() {
               className="splide__arrow splide__arrow--next"
               style={{ background: "transparent", border: "none", padding: 0 }}
             >
-              <img src="/images/right-arrow.svg" alt="Next" />
+              <img src={assetPath("/images/right-arrow.svg")} alt="Next" />
             </button>
           </div>
         </div>
