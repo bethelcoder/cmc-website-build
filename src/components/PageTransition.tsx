@@ -3,7 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 
-export default function PageTransition() {
+interface PageTransitionProps {
+  subtitle?: string;
+}
+
+export default function PageTransition({
+  subtitle = "welcome home",
+}: PageTransitionProps) {
   const [hidden, setHidden] = useState(false);
   const bgRef = useRef<HTMLDivElement>(null);
   const text1Ref = useRef<HTMLDivElement>(null);
@@ -68,7 +74,7 @@ export default function PageTransition() {
           </div>
           <div className="transition-text-wrap is-transition">
             <div ref={text2Ref} className="page-transition-text is-home">
-              welcome home
+              {subtitle}
             </div>
           </div>
         </div>

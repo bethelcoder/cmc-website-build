@@ -91,10 +91,10 @@ export const SOCIAL_LINKS = [
 
 export const MEGA_MENU_LINKS: NavMenuItem[] = [
   { label: "Home", href: "/", isCurrent: true, className: "is-1" },
-  { label: "Giving", href: "#how-we-do-church", className: "is-2" },
-  { label: "Connect", href: "#how-we-do-church", className: "is-6" },
-  { label: "About us", href: "#welcome", className: "is-3" },
-  { label: "Church life", href: "#mission", className: "is-4" },
+  { label: "Giving", href: "/give", className: "is-2" },
+  { label: "Connect", href: "/connect", className: "is-6" },
+  { label: "About us", href: "/about-us", className: "is-3" },
+  { label: "Church life", href: "/#mission", className: "is-4" },
   { label: "Plan your visit", href: "#footer", className: "is-5" },
 ];
 
@@ -264,11 +264,11 @@ export const VALUES_MARQUEE = [
 ];
 
 export const FOOTER_LINKS = [
-  { label: "Connect", href: "#how-we-do-church" },
+  { label: "Connect", href: "/connect" },
   { label: "Homepage", href: "/", isCurrent: true },
-  { label: "About", href: "#welcome" },
-  { label: "Giving", href: "#how-we-do-church" },
-  { label: "Church Life", href: "#mission" },
+  { label: "About", href: "/about-us" },
+  { label: "Giving", href: "/give" },
+  { label: "Church Life", href: "/#mission" },
   { label: "Plan your visit", href: "#footer" },
   {
     label: "New Build",

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import lottie, { type AnimationItem } from "lottie-web";
 import gsap from "gsap";
 import {
@@ -12,6 +13,7 @@ import {
 import { assetPath } from "@/lib/assetPath";
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const lottieContainerRef = useRef<HTMLDivElement>(null);
   const lottieAnimRef = useRef<AnimationItem | null>(null);
@@ -219,27 +221,49 @@ export default function Navbar() {
           <div className="mega-menu-left-col">
             <div className="menu-vertical-line" />
 
-            {MEGA_MENU_LINKS.map((item) => (
-              <div key={item.label} className="dot-wrapper is-menu">
-                <a
-                  href={item.href}
-                  aria-current={item.isCurrent ? "page" : undefined}
-                  onClick={() => setMenuOpen(false)}
-                  className={`menu-text-wrap w-inline-block${
-                    item.isCurrent ? " w--current" : " move-trigger"
-                  }`}
-                >
-                  <div className={`mega-menu-heading ${item.className}`}>
-                    {item.label}
-                  </div>
-                </a>
-                <div
-                  className={`dot is-big ${
-                    item.isCurrent ? "open-menu-animation" : "hover-animation"
-                  }`}
-                />
-              </div>
-            ))}
+            {MEGA_MENU_LINKS.map((item) => {
+              const normalizedPath = pathname?.replace(/\/$/, "") || "/";
+              const normalizedHref = item.href.replace(/\/$/, "") || "/";
+              const isCurrent =
+                item.href.startsWith("/") &&
+                !item.href.includes("#") &&
+                normalizedPath === normalizedHref;
+              const isInternal = item.href.startsWith("/");
+              const cls = `menu-text-wrap w-inline-block${
+                isCurrent ? " w--current" : " move-trigger"
+              }`;
+              return (
+                <div key={item.label} className="dot-wrapper is-menu">
+                  {isInternal ? (
+                    <Link
+                      href={item.href}
+                      aria-current={isCurrent ? "page" : undefined}
+                      onClick={() => setMenuOpen(false)}
+                      className={cls}
+                    >
+                      <div className={`mega-menu-heading ${item.className}`}>
+                        {item.label}
+                      </div>
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      className={cls}
+                    >
+                      <div className={`mega-menu-heading ${item.className}`}>
+                        {item.label}
+                      </div>
+                    </a>
+                  )}
+                  <div
+                    className={`dot is-big ${
+                      isCurrent ? "open-menu-animation" : "hover-animation"
+                    }`}
+                  />
+                </div>
+              );
+            })}
 
             <div className="menu-social-wrapper">
               {SOCIAL_LINKS.map((social) => (

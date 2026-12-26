@@ -531,3 +531,49 @@ body.no-scroll .nav-bottom-container {
   background-color: transparent;
   box-shadow: none;
 }
+
+/* =========================================================
+   Subpages: /give, /connect, /about-us styles
+   ========================================================= */
+.give-towards-parent {
+  pointer-events: none;
+}
+
+.give-towards-parent * {
+  pointer-events: auto;
+}
+
+@media only screen and (max-height: 800px) and (min-width: 991px) {
+  .give-towards-card {
+    transform: scale(0.85);
+  }
+}
+
+/* /connect Vimeo video cover hover effects */
+.video_item .video_cover-media {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.video_item .video_button-bg {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.video_item .video_cover:hover .video_cover-media {
+  transform: scale(1.05);
+}
+
+.video_item .video_cover:hover .video_button-bg {
+  transform: scale(0.95);
+}
+
+.wide-button-parent {
+  position: relative;
+}
+
+.wide-button-parent .button.wide-style {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wide-button-parent:hover .button.wide-style {
+  transform: translate3d(0, -4px, 0);
+}

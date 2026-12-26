@@ -2,6 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   CONTACT_INFO,
   FOOTER_LINKS,
@@ -10,6 +11,7 @@ import {
 import { assetPath } from "@/lib/assetPath";
 
 export default function Footer() {
+  const pathname = usePathname();
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -18,14 +20,18 @@ export default function Footer() {
     setSubmitted(true);
   };
 
+  const normalizedPath = pathname?.replace(/\/$/, "") || "/";
+
   return (
     <footer id="footer" className="footer">
       <div className="footer-container">
         <div className="footer-wrapper-link border-top">
           <Link
             href="/"
-            aria-current="page"
-            className="footer-logo-wrapper w-inline-block w--current"
+            aria-current={normalizedPath === "/" ? "page" : undefined}
+            className={`footer-logo-wrapper w-inline-block${
+              normalizedPath === "/" ? " w--current" : ""
+            }`}
           >
             <img
               src={assetPath("/images/black-logo.svg")}
@@ -64,37 +70,47 @@ export default function Footer() {
 
           <div className="footer-col">
             <div className="footer-titel">Links</div>
-            {FOOTER_LINKS.map((link) => (
-              <div key={link.label} className="dot-wrapper is-small">
-                {link.hasArrow ? (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-links is-arrow w-inline-block"
-                  >
-                    <div>{link.label}</div>
-                    <img
-                      src={assetPath("/images/footer-arrow.svg")}
-                      loading="lazy"
-                      alt=""
-                      className="arrow-icon"
-                    />
-                  </a>
-                ) : (
-                  <a
-                    href={link.href}
-                    aria-current={link.isCurrent ? "page" : undefined}
-                    className={`footer-links${
-                      link.isCurrent ? " w--current" : ""
-                    }`}
-                  >
-                    {link.label}
-                  </a>
-                )}
-                <div className="dot" />
-              </div>
-            ))}
+            {FOOTER_LINKS.map((link) => {
+              const normalizedHref = link.href.replace(/\/$/, "") || "/";
+              const isCurrent =
+                link.href.startsWith("/") &&
+                !link.href.includes("#") &&
+                normalizedPath === normalizedHref;
+              const isInternal = link.href.startsWith("/");
+              return (
+                <div key={link.label} className="dot-wrapper is-small">
+                  {link.hasArrow ? (
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-links is-arrow w-inline-block"
+                    >
+                      <div>{link.label}</div>
+                      <img
+                        src={assetPath("/images/footer-arrow.svg")}
+                        loading="lazy"
+                        alt=""
+                        className="arrow-icon"
+                      />
+                    </a>
+                  ) : isInternal ? (
+                    <Link
+                      href={link.href}
+                      aria-current={isCurrent ? "page" : undefined}
+                      className={`footer-links${isCurrent ? " w--current" : ""}`}
+                    >
+                      {link.label}
+                    </Link>
+                  ) : (
+                    <a href={link.href} className="footer-links">
+                      {link.label}
+                    </a>
+                  )}
+                  <div className="dot" />
+                </div>
+              );
+            })}
           </div>
 
           <div className="footer-col">
