@@ -180,7 +180,7 @@ export default function Navbar() {
             background: "transparent",
             border: "none",
             padding: 0,
-            color: "inherit",
+            color: "#ffffff",
           }}
         >
           <div className="overflow-hidden is-menu">

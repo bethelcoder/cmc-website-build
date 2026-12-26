@@ -461,3 +461,35 @@ textarea:focus-visible {
 .section.is-gray {
   overflow: clip;
 }
+
+/* Menu button high-contrast white pill & icon on hero */
+.navbar-menu-wrap {
+  color: #ffffff;
+}
+
+.navbar-menu-wrap .menu-text {
+  color: #ffffff;
+}
+
+.navbar-menu-wrap .hamburger-lottie svg path,
+.navbar-menu-wrap .hamburger-lottie svg rect {
+  stroke: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.navbar-menu-wrap.is-menu-open .menu-text {
+  color: #000000;
+}
+
+.navbar-menu-wrap.is-menu-open .hamburger-lottie svg path,
+.navbar-menu-wrap.is-menu-open .hamburger-lottie svg rect {
+  stroke: #000000 !important;
+  fill: #000000 !important;
+}
+
+/* Prevent floating bottom navbar from overlapping hero card button on mobile */
+@media screen and (max-width: 767px) {
+  .hero-slider-container {
+    padding-bottom: 7.5em;
+  }
+}

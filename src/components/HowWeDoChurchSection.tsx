@@ -48,7 +48,7 @@ export default function HowWeDoChurchSection() {
         <div
           ref={sliderRef}
           id="change-cursor"
-          className="splide__2 how-we-do-church"
+          className="splide splide__2 how-we-do-church"
         >
           <h2 className="text-size-h1 text-color-white">How we do church</h2>
 
