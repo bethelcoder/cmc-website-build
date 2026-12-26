@@ -466,10 +466,13 @@ textarea:focus-visible {
   overflow: clip;
 }
 
-/* Hide mobile floating bottom navbar at top and while scrolling down; reveal on scroll up (matches IX2 a-113/a-114) */
+/* Hide mobile floating bottom navbar at top / inside hero; smoothly slide up after scroll (matches IX2 a-113/a-114) */
 @media screen and (max-width: 991px) {
+  .nav-bottom-container {
+    transition: transform 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+  }
   .nav-bottom-container.mobile-hidden {
-    transform: translate3d(0, 120%, 0);
+    transform: translate3d(0, 20em, 0);
   }
   .nav-bottom-container:not(.mobile-hidden) {
     transform: translate3d(0, 0, 0);

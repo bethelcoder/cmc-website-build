@@ -25,22 +25,20 @@ export default function BottomNav() {
   const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
-    let lastScrollY = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 0);
-      if (y <= 60) {
-        setMobileHidden(true);
-      } else if (y > lastScrollY + 4) {
-        setMobileHidden(true);
-      } else if (y < lastScrollY - 4) {
-        setMobileHidden(false);
-      }
-      lastScrollY = y;
+      // Matches original Webflow IX2 a-113/a-114 on small screens:
+      // hidden at top / inside hero, animated into view once scrolled past hero
+      setMobileHidden(y < window.innerHeight * 0.55);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const closeAll = useCallback(() => {
