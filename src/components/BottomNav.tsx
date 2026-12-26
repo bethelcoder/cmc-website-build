@@ -15,6 +15,7 @@ const MARQUEE_REPEATS = 6;
 
 export default function BottomNav() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileHidden, setMobileHidden] = useState(true);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [activeSubject, setActiveSubject] = useState<
     SubjectFormItem["id"] | null
@@ -24,8 +25,18 @@ export default function BottomNav() {
   const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
+    let lastScrollY = window.scrollY;
     const onScroll = () => {
-      setScrolled(window.scrollY > 0);
+      const y = window.scrollY;
+      setScrolled(y > 0);
+      if (y <= 60) {
+        setMobileHidden(true);
+      } else if (y > lastScrollY + 4) {
+        setMobileHidden(true);
+      } else if (y < lastScrollY - 4) {
+        setMobileHidden(false);
+      }
+      lastScrollY = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -84,7 +95,11 @@ export default function BottomNav() {
 
   return (
     <div className="nav-bottom">
-      <div className={`nav-bottom-container${scrolled ? " scrolled" : ""}`}>
+      <div
+        className={`nav-bottom-container${scrolled ? " scrolled" : ""}${
+          mobileHidden && !drawerOpen ? " mobile-hidden" : ""
+        }`}
+      >
         {/* Sunday Services Bar */}
         <div className="services-wrapper shadow-light">
           <div className="date-component">

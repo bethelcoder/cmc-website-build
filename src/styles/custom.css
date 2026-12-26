@@ -457,17 +457,21 @@ textarea:focus-visible {
   cursor: pointer;
 }
 
-/* Love in Action sticky container ensure visible overflow for huge circle */
+/* Allow .bottom-cover.bg-linen and .top-cover.bg-linen to extend behind adjacent rounded sections */
 .section.is-gray {
+  overflow: visible;
+}
+
+.love-in-action-parent {
   overflow: clip;
 }
 
-/* Hide mobile floating bottom navbar until user scrolls past hero top (matches IX2 a-113/a-114) */
+/* Hide mobile floating bottom navbar at top and while scrolling down; reveal on scroll up (matches IX2 a-113/a-114) */
 @media screen and (max-width: 991px) {
-  .nav-bottom-container:not(.scrolled) {
+  .nav-bottom-container.mobile-hidden {
     transform: translate3d(0, 120%, 0);
   }
-  .nav-bottom-container.scrolled {
+  .nav-bottom-container:not(.mobile-hidden) {
     transform: translate3d(0, 0, 0);
   }
 }
