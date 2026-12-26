@@ -228,7 +228,7 @@ export const HOW_WE_DO_CHURCH_CARDS: ChurchCard[] = [
     description:
       "We're big on friendship and community, so we run lots of groups where you can connect with like-minded people.",
     buttonLabel: "learn more",
-    buttonHref: "https://www.soulchurch.com/connect",
+    buttonHref: "/connect",
   },
   {
     id: "grow",
@@ -236,7 +236,7 @@ export const HOW_WE_DO_CHURCH_CARDS: ChurchCard[] = [
     description:
       "We love our amazing Dream Team! There are so many opportunities at SOUL for volunteers – and it’s a great way to meet people too.",
     buttonLabel: "learn more",
-    buttonHref: "https://www.soulchurch.com/connect",
+    buttonHref: "/connect",
   },
   {
     id: "generations",

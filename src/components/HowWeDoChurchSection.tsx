@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Splide from "@splidejs/splide";
 import { HOW_WE_DO_CHURCH_CARDS } from "@/data/siteData";
 import { assetPath } from "@/lib/assetPath";
@@ -61,32 +62,46 @@ export default function HowWeDoChurchSection() {
             onMouseLeave={() => setGrabbing(false)}
           >
             <ul role="list" className="splide__list flex-l-t-h w-dyn-items">
-              {HOW_WE_DO_CHURCH_CARDS.map((card) => (
-                <li
-                  key={card.id}
-                  role="listitem"
-                  className="splide__slide splide__slide-2 w-dyn-item"
-                >
-                  <div className="how-we-do_content-wrapper">
-                    <h3>{card.title}</h3>
-                    <p>{card.description}</p>
-                  </div>
-                  <a
-                    href={card.buttonHref}
-                    target={
-                      card.buttonHref.startsWith("mailto:") ? undefined : "_blank"
-                    }
-                    rel={
-                      card.buttonHref.startsWith("mailto:")
-                        ? undefined
-                        : "noopener noreferrer"
-                    }
-                    className="button ghost-style w-button"
+              {HOW_WE_DO_CHURCH_CARDS.map((card) => {
+                const isInternal = card.buttonHref.startsWith("/");
+                return (
+                  <li
+                    key={card.id}
+                    role="listitem"
+                    className="splide__slide splide__slide-2 w-dyn-item"
                   >
-                    {card.buttonLabel}
-                  </a>
-                </li>
-              ))}
+                    <div className="how-we-do_content-wrapper">
+                      <h3>{card.title}</h3>
+                      <p>{card.description}</p>
+                    </div>
+                    {isInternal ? (
+                      <Link
+                        href={card.buttonHref}
+                        className="button ghost-style w-button"
+                      >
+                        {card.buttonLabel}
+                      </Link>
+                    ) : (
+                      <a
+                        href={card.buttonHref}
+                        target={
+                          card.buttonHref.startsWith("mailto:")
+                            ? undefined
+                            : "_blank"
+                        }
+                        rel={
+                          card.buttonHref.startsWith("mailto:")
+                            ? undefined
+                            : "noopener noreferrer"
+                        }
+                        className="button ghost-style w-button"
+                      >
+                        {card.buttonLabel}
+                      </a>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
