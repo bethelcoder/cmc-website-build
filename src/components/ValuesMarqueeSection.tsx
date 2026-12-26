@@ -1,9 +1,16 @@
 import { VALUES_MARQUEE } from "@/data/siteData";
 
-export default function ValuesMarqueeSection() {
+interface ValuesMarqueeSectionProps {
+  variant?: "light" | "dark";
+}
+
+export default function ValuesMarqueeSection({
+  variant = "light",
+}: ValuesMarqueeSectionProps) {
+  const isDark = variant === "dark";
   return (
-    <section className="section bg-white">
-      <div className="top-cover bg-white" />
+    <section className={`section ${isDark ? "bg-grey-v2" : "bg-white"}`}>
+      {!isDark && <div className="top-cover bg-white" />}
       <div className="marquee-container border-bottom">
         {[1, 2].map((trackNum) => (
           <div
@@ -18,8 +25,18 @@ export default function ValuesMarqueeSection() {
                   role="listitem"
                   className="marquee-content w-dyn-item"
                 >
-                  <div className="marquee-text">{value}</div>
-                  <div className="marquee-text rectangle">–</div>
+                  <div
+                    className={`marquee-text${isDark ? " text-color-white" : ""}`}
+                  >
+                    {value}
+                  </div>
+                  <div
+                    className={`marquee-text rectangle${
+                      isDark ? " text-color-white" : ""
+                    }`}
+                  >
+                    –
+                  </div>
                 </div>
               ))}
             </div>

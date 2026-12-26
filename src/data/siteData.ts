@@ -94,8 +94,8 @@ export const MEGA_MENU_LINKS: NavMenuItem[] = [
   { label: "Giving", href: "/give", className: "is-2" },
   { label: "Connect", href: "/connect", className: "is-6" },
   { label: "About us", href: "/about-us", className: "is-3" },
-  { label: "Church life", href: "/#mission", className: "is-4" },
-  { label: "Plan your visit", href: "#footer", className: "is-5" },
+  { label: "Church life", href: "/church-life", className: "is-4" },
+  { label: "Contact us", href: "/contact-us", className: "is-5" },
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [
@@ -212,7 +212,7 @@ export const HOW_WE_DO_CHURCH_CARDS: ChurchCard[] = [
     description:
       "With accessible parking, a SEN room and more, everyone is welcome. Click below to find out what to expect when you visit us.",
     buttonLabel: "learn more",
-    buttonHref: "https://www.soulchurch.com/plan-your-visit",
+    buttonHref: "/contact-us",
   },
   {
     id: "pastoral-care",
@@ -244,7 +244,7 @@ export const HOW_WE_DO_CHURCH_CARDS: ChurchCard[] = [
     description:
       "From tots to teens and beyond, we have groups for every age. You’re never too young or too old to be part of SOUL Church!",
     buttonLabel: "learn more",
-    buttonHref: "https://www.soulchurch.com/church-life",
+    buttonHref: "/church-life",
   },
   {
     id: "foundation",
@@ -268,15 +268,15 @@ export const FOOTER_LINKS = [
   { label: "Homepage", href: "/", isCurrent: true },
   { label: "About", href: "/about-us" },
   { label: "Giving", href: "/give" },
-  { label: "Church Life", href: "/#mission" },
-  { label: "Plan your visit", href: "#footer" },
+  { label: "Church Life", href: "/church-life" },
+  { label: "Contact us", href: "/contact-us" },
   {
     label: "New Build",
     href: "https://our-new-home.webflow.io/",
     external: true,
     hasArrow: true,
   },
-  { label: "Policies", href: "#footer" },
+  { label: "Policies", href: "/policy-documents" },
   { label: "Vacancies", href: "#footer" },
 ];
 

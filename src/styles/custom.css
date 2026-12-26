@@ -577,3 +577,21 @@ body.no-scroll .nav-bottom-container {
 .wide-button-parent:hover .button.wide-style {
   transform: translate3d(0, -4px, 0);
 }
+
+/* /church-life stacked cards */
+.church-cards-parent {
+  pointer-events: none;
+}
+
+.church-cards {
+  pointer-events: auto;
+}
+
+@media only screen and (max-height: 870px) and (min-width: 991px) {
+  .church-cards {
+    transform: scale(0.85);
+  }
+  .church-cards .cards-title {
+    font-size: 4em;
+  }
+}

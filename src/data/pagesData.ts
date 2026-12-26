@@ -318,3 +318,206 @@ export const ABOUT_VISION_CARDS: VisionCard[] = [
     bgColor: "#f2a79b",
   },
 ];
+
+// =========================================================
+// /church-life DATA
+// =========================================================
+export interface ChurchLifeCard {
+  id: string;
+  anchorId: string;
+  buttonLabel: string;
+  title: string;
+  titleBreak?: [string, string];
+  description: string;
+  image: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel: string;
+  secondaryHref: string;
+  indexClass: string;
+  shadowClass: string;
+}
+
+export const CHURCH_LIFE_INTRO = {
+  heading: "Church life",
+  description:
+    "There’s so much more to church than Sunday services. We’re a family, a community, where people of all ages can find a home. Read on to find out about some of the things that happen in our church – on Sundays and during the week.",
+};
+
+export const CHURCH_LIFE_CARDS: ChurchLifeCard[] = [
+  {
+    id: "soul-kids",
+    anchorId: "Soul-Kids",
+    buttonLabel: "soul kids",
+    title: "SOUL Kids",
+    description:
+      "For ages 3-11, our SOUL Kids meet on Sundays during the services, with termly Creative nights. There’s a SEN room, a family room for parents with babies, as well as a separate room for breastfeeding. Kids worship together, learn about God’s Word, pray, play games and more. We also give them the chance to serve within the kids’ ministry, so they can grow in their unique gifting.",
+    image: assetPath("/images/church-cards-05.jpg"),
+    primaryLabel: "learn more",
+    primaryHref: "#Soul-Kids",
+    secondaryLabel: "sign up",
+    secondaryHref: "/contact-us",
+    indexClass: "is-1",
+    shadowClass: "_1",
+  },
+  {
+    id: "soul-youth",
+    anchorId: "Soul-youth",
+    buttonLabel: "Soul youth",
+    title: "SOUL Youth",
+    description:
+      "Meeting during the Sunday morning services and on Friday nights from 7-9pm, SOUL Youth is for ages 11-18. With a service, plus sports, food, games and groups, it’s a great way for teens to connect with God and meet new people.",
+    image: assetPath("/images/church-cards-04.jpg"),
+    primaryLabel: "learn more",
+    primaryHref: "https://www.instagram.com/soulyouthuk/?hl=en",
+    secondaryLabel: "email",
+    secondaryHref: "mailto:soulyouth@soulchurch.com",
+    indexClass: "is-2",
+    shadowClass: "_2",
+  },
+  {
+    id: "soul-young-adults",
+    anchorId: "Soul-young-adults",
+    buttonLabel: "SOUL young adults",
+    title: "SOUL Young Adults",
+    description:
+      "For young adults age 18-25 there's YA. With various groups and meet ups, services and even a dedicated conference, there’s plenty happening here. We also offer transport from UEA.",
+    image: assetPath("/images/church-cards-03.jpg"),
+    primaryLabel: "learn more",
+    primaryHref: "https://www.instagram.com/soulyauk/?hl=en",
+    secondaryLabel: "email",
+    secondaryHref: "mailto:info@soulchurch.com",
+    indexClass: "is-3",
+    shadowClass: "_3",
+  },
+  {
+    id: "soul-nursery",
+    anchorId: "Soul-Nursery",
+    buttonLabel: "SOUL NURSERY",
+    title: "SOUL Nursery",
+    description:
+      "Our Ofsted-registered nursery offers a nurturing and caring environment for your little ones in those all-important early years. Visit our page to find out more about us.",
+    image: assetPath("/images/soul-nursery-outdoors.webp"),
+    primaryLabel: "learn more",
+    primaryHref: "https://www.facebook.com/soulnursery",
+    secondaryLabel: "call us",
+    secondaryHref: "tel:+441603439586",
+    indexClass: "is-4",
+    shadowClass: "_4",
+  },
+  {
+    id: "chapel",
+    anchorId: "Chapel",
+    buttonLabel: "CHAPEL",
+    title: "Chapel",
+    description:
+      "Every Tuesday in term-time, we gather to worship, pray and study the Word, with a particular focus on leadership and lifestyle at 10.30am. Everyone is welcome to come along.",
+    image: assetPath("/images/church-cards-02.jpg"),
+    primaryLabel: "directions",
+    primaryHref: "https://goo.gl/maps/Lqcx99iT5FdrYrJr6",
+    secondaryLabel: "email",
+    secondaryHref: "mailto:info@soulchurch.com",
+    indexClass: "is-5",
+    shadowClass: "_5",
+  },
+  {
+    id: "wellbeing-wednesday",
+    anchorId: "Wellbeing-Wednesday",
+    buttonLabel: "Wellbeing wednesday",
+    title: "Wellbeing Wednesday",
+    titleBreak: ["Wellbeing", "Wednesday"],
+    description:
+      "Our wellbeing group meet every Wednesday, with Bible teaching, lunch, a job club, mental health support and more. This is a lovely kind and welcoming group – why not join us and see for yourself?",
+    image: assetPath("/images/church-cards-01.jpg"),
+    primaryLabel: "directions",
+    primaryHref: "https://goo.gl/maps/Lqcx99iT5FdrYrJr6",
+    secondaryLabel: "email",
+    secondaryHref: "mailto:info@soulchurch.com",
+    indexClass: "is-6",
+    shadowClass: "_6",
+  },
+];
+
+// =========================================================
+// /contact-us (cloned from /plan-your-visit) DATA
+// =========================================================
+export const CONTACT_VISIT_INTRO = {
+  heading: "What’s it like?",
+  description:
+    "Whoever you are and wherever you’re from, we want you to feel at home from the moment you walk through the door. So here’s some info on what you can expect when you join us at SOUL Church.",
+  image: assetPath("/images/soul-church-auditorium.webp"),
+  imageAlt: "SOUL Church Auditorium",
+};
+
+export const VISIT_FAQS: FaqItem[] = [
+  {
+    id: "first-time",
+    title: "What will happen my first time?",
+    paragraphs: [
+      "When you turn into Mason Road, our friendly Arrivals Team will show you to a suitable parking space (Blue badge parking available). When you come in to SOUL Church, you'll see our cafe and a central atrium where people can hang out and chat. From here, you can check your kids in to their age groups and come into the main auditorium for the service. Our Host Team will be waiting to show you to your seat. Our services usually last around 90 minutes, and include worship, prayer and a message. We have a family room for those with babies and toddlers and a private breastfeeding area. You'll be able to watch the service on screen from these rooms, so you won't miss anything.",
+    ],
+  },
+  {
+    id: "what-to-wear",
+    title: "What to wear",
+    paragraphs: [
+      "Whatever you're comfortable in! With so many people, it can get a bit warm, so layers are always a good idea, but there's no dress code. Some people prefer to come in their jeans or joggers, while others like to dress more smartly. It really doesn't matter - we want you to feel relaxed and at home.",
+    ],
+  },
+  {
+    id: "for-family",
+    title: "What do you offer for family?",
+    paragraphs: [
+      "We cater for all ages here. If you have a baby in a pram, we have an area of seating where we can take a number of buggies and prams. It's next to our family room, so if you need to pop out with your little one, there's a place where they can play and you can feed them and change nappies. We have a separate area for breastfeeding if you prefer. Our kids' programme runs throughout the service for those aged 3-11 and our youth programme usually runs at the 9am and 11am services for high school ages. SOUL Youth also runs on Friday nights during term time, from 7-9pm.",
+    ],
+  },
+  {
+    id: "additional-needs",
+    title: "What about my child’s additional needs?",
+    paragraphs: [
+      "We do have loud music and flashing lights at our services and we know this won't work for every child. We have a dedicated sensory room for our SOUL Champions, and we offer ear defenders to those who might otherwise feel overwhelmed. Our kids' team are experienced in dealing with children with additional needs and we'll work with you to make sure your child feels safe and settled in this new environment. If you've got any questions, please drop us a line at info@soulchurch.com.",
+    ],
+  },
+];
+
+export const ACCESSIBILITY_CARD = {
+  heading: "Accessibility and additional needs",
+  description:
+    "We have accessible parking on site and all public areas of the building are on the ground floor with no steps. We have facilities for those with sensory issues too. And there's a dedicated private breastfeeding room.",
+  emailHref: "mailto:info@soulchurch.com",
+  phoneHref: "tel:01603-488880",
+  maskSvg: assetPath("/images/second-image-mask.svg"),
+  image: assetPath("/images/union.jpg"),
+  imageAlt: "Accessible facilities",
+};
+
+// =========================================================
+// /policy-documents DATA
+// =========================================================
+export const POLICY_DOCUMENTS = [
+  {
+    id: "social-media",
+    label: "Social media",
+    href: assetPath("/docs/social-media-policy.pdf"),
+  },
+  {
+    id: "safeguarding",
+    label: "safeguarding",
+    href: assetPath("/docs/safeguarding-policy.pdf"),
+  },
+  {
+    id: "privacy",
+    label: "privacy",
+    href: assetPath("/docs/privacy-policy.pdf"),
+  },
+  {
+    id: "equality",
+    label: "equality",
+    href: assetPath("/docs/equality-policy.pdf"),
+  },
+  {
+    id: "complaints",
+    label: "Complaints",
+    href: assetPath("/docs/complaints-policy.pdf"),
+  },
+];
