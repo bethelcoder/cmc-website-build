@@ -68,24 +68,34 @@ export default function Navbar() {
         anim.play();
       }
       if (ovEl) {
-        gsap.to(ovEl, { opacity: 1, duration: 0.35, ease: "power2.out" });
+        gsap.to(ovEl, {
+          opacity: 1,
+          backgroundColor: "#d7c8b1",
+          width: "240vmax",
+          height: "240vmax",
+          x: "8em",
+          y: "-8em",
+          borderRadius: "50%",
+          duration: 0.65,
+          ease: "power3.inOut",
+        });
       }
       if (menuEl) {
         gsap.set(menuEl, { display: "grid" });
         gsap.fromTo(
           menuEl,
           { opacity: 0 },
-          { opacity: 1, duration: 0.4, ease: "power2.out" }
+          { opacity: 1, duration: 0.4, ease: "power2.out", delay: 0.1 }
         );
         gsap.fromTo(
           menuEl.querySelectorAll(".menu-horizontal-line"),
           { scaleX: 0, transformOrigin: "left center" },
-          { scaleX: 1, duration: 0.65, ease: "power3.out", delay: 0.1 }
+          { scaleX: 1, duration: 0.65, ease: "power3.out", delay: 0.18 }
         );
         gsap.fromTo(
           menuEl.querySelectorAll(".menu-vertical-line"),
           { scaleY: 0, transformOrigin: "top center" },
-          { scaleY: 1, duration: 0.65, ease: "power3.out", delay: 0.15 }
+          { scaleY: 1, duration: 0.65, ease: "power3.out", delay: 0.2 }
         );
         gsap.fromTo(
           menuEl.querySelectorAll(".mega-menu-heading"),
@@ -96,7 +106,7 @@ export default function Navbar() {
             duration: 0.6,
             ease: "power3.out",
             stagger: 0.05,
-            delay: 0.12,
+            delay: 0.18,
           }
         );
         gsap.fromTo(
@@ -108,7 +118,7 @@ export default function Navbar() {
             duration: 0.5,
             ease: "power2.out",
             stagger: 0.03,
-            delay: 0.25,
+            delay: 0.28,
           }
         );
       }
@@ -120,12 +130,18 @@ export default function Navbar() {
         anim.play();
       }
       if (ovEl) {
-        gsap.to(ovEl, { opacity: 0, duration: 0.3, ease: "power2.in" });
+        gsap.to(ovEl, {
+          opacity: 0,
+          backgroundColor: "#fcfcfc",
+          clearProps: "width,height,x,y,borderRadius",
+          duration: 0.4,
+          ease: "power2.inOut",
+        });
       }
       if (menuEl) {
         gsap.to(menuEl, {
           opacity: 0,
-          duration: 0.3,
+          duration: 0.25,
           ease: "power2.in",
           onComplete: () => {
             gsap.set(menuEl, { display: "none" });

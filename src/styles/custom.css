@@ -477,10 +477,20 @@ textarea:focus-visible {
   background-color: #ffffff;
   color: #000000;
   border-radius: 100vw;
+  transition: background-color 0.3s ease;
+}
+
+.navbar-menu-wrap.is-menu-open {
+  background-color: transparent;
 }
 
 .navbar-menu-wrap .menu-text {
   color: #000000;
+}
+
+/* Solid sand-beige mega menu backdrop matching original rgb(215, 200, 177) */
+.mega-menu-wrapper {
+  background-color: #d7c8b1;
 }
 
 /* Ensure crisp white circular slider arrows on desktop hero card; transparent on mobile */
@@ -495,4 +505,22 @@ textarea:focus-visible {
     background-color: transparent;
     border: none;
   }
+}
+
+/* Hide "SCROLL DOWN ↓" in bottom navbar once scrolled past top (matches original IX2 a-95) */
+.nav-bottom-container.scrolled .scroll-dwno-wrapper {
+  display: none;
+}
+
+/* Keep logo behind fullscreen mega menu when open */
+body.no-scroll .navbar-logo-wrap {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+/* Keep bottom navbar neatly over mega menu sand background when menu is open on mobile/desktop */
+body.no-scroll .nav-bottom-container {
+  background-color: transparent;
+  box-shadow: none;
 }
