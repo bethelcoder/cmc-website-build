@@ -1,0 +1,463 @@
+/* =========================================================
+   SOUL Church — Custom Styles, Overrides & CSS Animations
+   Localized from Webflow inline <style> blocks & IX2 specs
+   ========================================================= */
+
+:root {
+  --main-dark: #000000;
+  --main-light: #ffffff;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fluid Typography Scaling */
+body {
+  min-height: 0vw;
+  font-size: calc(0.5769230769230769vw + 0.4548076923076923em);
+}
+
+@media screen and (min-width: 1512px) {
+  body {
+    font-size: 1em;
+  }
+  .mega-menu-heading {
+    font-size: 7.5em;
+  }
+  .super-text.is-md {
+    font-size: 16em;
+  }
+  .super-text.is-big {
+    font-size: 16em;
+  }
+  .cards-container.is-big {
+    max-width: 1800px;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  body {
+    font-size: calc(0.25090817356205853vw + 0.71875em);
+  }
+}
+
+.container {
+  max-width: 94.5em;
+}
+
+/* Selection */
+::selection {
+  background: var(--main-dark);
+  color: var(--main-light);
+  text-shadow: none;
+}
+
+img::selection,
+svg::selection {
+  background: transparent;
+}
+
+a {
+  color: inherit;
+}
+
+/* Scroll Locks */
+.no-scroll-transition {
+  overflow: hidden;
+  position: relative;
+}
+
+.no-scroll {
+  overflow: hidden;
+}
+
+.no-scroll-2 {
+  overflow: hidden;
+}
+
+/* Lenis Smooth Scroll */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Split-Type Text Reveal Setup */
+[text-split] {
+  opacity: 0;
+}
+
+.word {
+  overflow: hidden;
+  padding-bottom: 0.65em;
+  margin-bottom: -0.6em;
+  transform-origin: bottom;
+  display: inline-block;
+}
+
+/* Pointer Events Helpers */
+.no-click {
+  pointer-events: none;
+}
+
+.can-click {
+  pointer-events: auto;
+}
+
+.navbar-component {
+  pointer-events: none;
+}
+
+.navbar-wrapper {
+  pointer-events: none;
+}
+
+.navbar-wrapper * {
+  pointer-events: auto;
+}
+
+.menu-ov {
+  pointer-events: none;
+}
+
+.wide-shadow {
+  pointer-events: none;
+}
+
+.nav-bottom {
+  pointer-events: none;
+}
+
+.nav-bottom-container {
+  pointer-events: auto;
+}
+
+.subject-wrapper {
+  pointer-events: auto;
+}
+
+.splide__arrows.is-thumbnail {
+  pointer-events: none;
+}
+
+.splide__arrow.splide__arrow--next.thumbnail-arrow-slider,
+.splide__arrow.splide__arrow--prev.thumbnail-arrow-slider {
+  pointer-events: auto;
+}
+
+/* Splide Overrides */
+.splide__track {
+  overflow: visible;
+}
+
+.splide-item {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.splide__slide.is-active .splide-item {
+  opacity: 1;
+}
+
+.splide__slide.is-hero {
+  transition: all 0ms ease !important;
+}
+
+.splide__track.change-cursor {
+  cursor: grabbing;
+}
+
+/* Responsive Overrides */
+@media screen and (max-width: 768px) {
+  #mega-menu {
+    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
+  }
+  .transition {
+    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
+  }
+  .hero-section {
+    height: 100vh;
+    height: calc(var(--vh, 1vh) * 100);
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  .nav-bottom-container {
+    pointer-events: none;
+  }
+  .services-wrapper,
+  .nav-button-marquee,
+  .circle-icon-wrapper {
+    pointer-events: auto;
+  }
+}
+
+@media only screen and (max-width: 1200px) and (min-width: 992px) {
+  .nav-button-marquee {
+    width: 22em;
+  }
+}
+
+@media only screen and (max-height: 590px) and (max-width: 479px) {
+  .mega-menu-heading {
+    font-size: 10vw;
+  }
+}
+
+@media only screen and (min-width: 991px) and (max-height: 690px) {
+  .banner-image {
+    height: 68vh;
+  }
+}
+
+@media only screen and (min-height: 1710px) {
+  .super-text.is-md {
+    font-size: 250px;
+  }
+  .super-text.is-big {
+    font-size: 300px;
+  }
+}
+
+@media only screen and (max-width: 400px) {
+  .footer-col {
+    width: 100%;
+  }
+}
+
+.banner-container {
+  height: calc(100vh - 10em);
+}
+
+@media only screen and (max-height: 900px) {
+  .banner-container {
+    min-height: 100vh;
+  }
+}
+
+.video-description-wrapper {
+  height: 2.98em !important;
+}
+
+/* =========================================================
+   Pure CSS Continuous Animations (replacing Webflow IX2)
+   ========================================================= */
+
+/* Big Values Marquee (IX2 a-12: 25s linear infinite) */
+@keyframes marqueeSlide {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.maruqee-collection-list.is-1,
+.maruqee-collection-list.is-2 {
+  animation: marqueeSlide 25s linear infinite;
+  will-change: transform;
+}
+
+/* Bottom Navbar Marquee (IX2 a-15: 28s linear infinite) */
+.navbar-marquee-collection-list.is-1,
+.navbar-marquee-collection-list.is-2 {
+  animation: marqueeSlide 28s linear infinite;
+  will-change: transform;
+}
+
+.nav-button-marquee:hover .navbar-marquee-collection-list.is-1,
+.nav-button-marquee:hover .navbar-marquee-collection-list.is-2 {
+  animation-play-state: paused;
+}
+
+/* Scroll Down Arrow Loop (IX2 a-6) */
+@keyframes scrollDownIcon1 {
+  0%, 48% {
+    transform: translate3d(0, 0%, 0);
+  }
+  66%, 100% {
+    transform: translate3d(0, 100%, 0);
+  }
+}
+
+@keyframes scrollDownIcon2 {
+  0%, 55% {
+    transform: translate3d(0, -100%, 0);
+  }
+  73%, 100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.scroll-down-icon.is-1 {
+  animation: scrollDownIcon1 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.scroll-down-icon.is-2 {
+  animation: scrollDownIcon2 4.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Animated Dot Hover Effects (IX2 a-116..a-119) */
+.dot-wrapper.is-small .dot {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform: scale(0);
+  opacity: 0;
+}
+
+.dot-wrapper.is-small:hover .dot {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.dot-wrapper.is-menu .dot.is-big.hover-animation {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  transform: scale(0);
+  opacity: 0;
+}
+
+.dot-wrapper.is-menu:hover .dot.is-big.hover-animation {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.dot-wrapper.is-menu .mega-menu-heading {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dot-wrapper.is-menu:hover .mega-menu-heading {
+  transform: translate3d(0.12em, 0, 0);
+}
+
+/* Menu Text Open / Close Swap */
+.navbar-menu-wrap .menu-text.is-open,
+.navbar-menu-wrap .menu-text.is-close {
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.navbar-menu-wrap .menu-text.is-close {
+  transform: translate3d(0, 100%, 0);
+}
+
+.navbar-menu-wrap.is-menu-open .menu-text.is-open {
+  transform: translate3d(0, -100%, 0);
+}
+
+.navbar-menu-wrap.is-menu-open .menu-text.is-close {
+  transform: translate3d(0, -100%, 0);
+}
+
+/* Subject Drawer Titles Hover */
+.subject-titel-wrapper {
+  cursor: pointer;
+}
+
+.subject-titel-wrapper .subject-title {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.subject-titel-wrapper:hover .subject-title {
+  transform: translate3d(0.25em, 0, 0);
+}
+
+.subject-titel-wrapper .dot.is-form-menu {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  transform: scale(0);
+  opacity: 0;
+}
+
+.subject-titel-wrapper:hover .dot.is-form-menu {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* Copy email tooltip hover */
+.general-heading-link {
+  position: relative;
+}
+
+.general-heading-link .copy-email-address {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.general-heading-link:hover .copy-email-address {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero Initial States before Page Transition finishes */
+.hero-slider-container {
+  will-change: transform, opacity;
+}
+
+.hero-section {
+  overflow: hidden;
+}
+
+/* Custom Checkbox visual state */
+.w-checkbox-input.radio-button.is-checked {
+  background-color: #000000;
+  border-color: #000000;
+  background-image: url("/images/checkbox-checkmark.svg");
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: 65%;
+}
+
+/* Fix inline form display */
+.subject-form-wrapper {
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+.black-layer {
+  transition: opacity 0.35s ease;
+}
+
+/* Scrolled bottom navbar subtle transition */
+.nav-bottom-container {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+}
+
+.nav-bottom-container.is-hidden-bottom {
+  transform: translate3d(0, 140%, 0);
+  opacity: 0;
+}
+
+/* Smooth focus styles for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Cursor & clickable indicators */
+.splide__arrow,
+.circle-icon-wrapper,
+.subject-close-btn,
+.navbar-menu-wrap {
+  cursor: pointer;
+}
+
+/* Love in Action sticky container ensure visible overflow for huge circle */
+.section.is-gray {
+  overflow: clip;
+}
