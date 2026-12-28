@@ -11,6 +11,7 @@ import ValuesMarqueeSection from "@/components/ValuesMarqueeSection";
 import Footer from "@/components/Footer";
 import {
   ABOUT_FOUNDERS,
+  PRESIDING_PASTOR,
   SISTER_CHURCHES,
   VISION_MISSION_PILLARS,
 } from "@/data/pagesData";
@@ -57,6 +58,27 @@ export default function AboutUsPage() {
                   loading="lazy"
                   width={579}
                   alt={ABOUT_FOUNDERS.imageAlt}
+                  className="white-image"
+                />
+              </div>
+            </div>
+
+            <div id="presiding-pastor" className="white-component is-stacked">
+              <div className="white-content-wrapper">
+                <h2 className="text-size-h1">{PRESIDING_PASTOR.heading}</h2>
+                <div className="custom-content-margin">
+                  <div>
+                    <p>{PRESIDING_PASTOR.paragraphs[0]}</p>
+                    <p className="m-t-sm">{PRESIDING_PASTOR.paragraphs[1]}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="white-image-wrapper">
+                <img
+                  src={PRESIDING_PASTOR.image}
+                  loading="lazy"
+                  width={579}
+                  alt={PRESIDING_PASTOR.imageAlt}
                   className="white-image"
                 />
               </div>

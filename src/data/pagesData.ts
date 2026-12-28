@@ -153,7 +153,7 @@ export const CONNECT_VIDEO_CONTENT = {
   transcriptLabel: "transcript",
   transcript:
     "Church is a really great place to gather and to meet with people, but it can be easy to get lost in the crowd. And what matters to us here at SOUL Church is that you find your people. Here on our connect page, there are two great ways that you can get involved. We have our groups and we have our dream team. Our groups are Bible study groups or interest groups that happen across the week in various areas of our city. And a great opportunity for you to find some small group community and get into the word of God. And then our dream team. Maybe you have some time, some skill set, some expertise that you really want to devote towards helping to build church. Well, check out this page. We'd love to have you as part of our dream team. And if there's anything that we can do, our team would love to help you find your place.",
-  thumbnail: assetPath("/images/connect-team-soul-church.webp"),
+  thumbnail: assetPath("/images/charis/connect-video.webp"),
   vimeoEmbedUrl:
     "https://player.vimeo.com/video/805517824?h=035e867e66&badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1",
 };
@@ -202,19 +202,19 @@ export const FIND_GROUP_SECTION = {
   images: [
     {
       id: "group-1",
-      src: assetPath("/images/draggable-img-04.png"),
+      src: assetPath("/images/charis/group-1.webp"),
       alt: "Friends spending time together at church",
       className: "is-1",
     },
     {
       id: "group-2",
-      src: assetPath("/images/draggable-img-03.png"),
+      src: assetPath("/images/charis/group-2.webp"),
       alt: "Friends spending time together at church",
       className: "is-2",
     },
     {
       id: "group-3",
-      src: assetPath("/images/draggable-img-05.png"),
+      src: assetPath("/images/charis/group-3.webp"),
       alt: "Friends spending time together at church",
       className: "is-3",
     },
@@ -230,13 +230,13 @@ export const FIND_TEAM_SECTION = {
   images: [
     {
       id: "team-1",
-      src: assetPath("/images/draggable-img-01.png"),
+      src: assetPath("/images/charis/team-1.webp"),
       alt: "Volunteers serving at church",
       className: "is-4",
     },
     {
       id: "team-2",
-      src: assetPath("/images/draggable-img-02.png"),
+      src: assetPath("/images/charis/team-2.webp"),
       alt: "Volunteers serving at church",
       className: "is-5",
     },
@@ -250,11 +250,21 @@ export const ABOUT_FOUNDERS = {
   heading: "Our Founders",
   paragraphs: [
     "Charis began in Lufule on 2 April 1989 with about 27 people. It was founded by Dr Ndwammbi Lawrence Khorommbi (1949–2003), a teacher and evangelist from Ha-Rabali in Nzhelele, and his wife, Pastor Ndivhuheni Sophie Khorommbi, who passed on in 2023.",
-    "Their calling was to build a missionary church that preaches to the whole person, and meets sin, poverty, underdevelopment, ignorance and sickness with the grace of God. That calling lives on in our sister churches across Southern Africa, and in the Charis NLNS Bible Academy, which carries their initials. Today, Professor A.E. Nesamvuni is our presiding pastor and leads our headquarters in Lufule, while Pastor Denga serves as General Overseer.",
+    "Their calling was to build a missionary church that preaches to the whole person, and meets sin, poverty, underdevelopment, ignorance and sickness with the grace of God. That calling lives on in our sister churches across Southern Africa, and in the Charis NLNS Bible Academy, which carries their initials.",
   ],
-  image: assetPath("/images/our-pastors-img.webp"),
-  // Placeholder photo: describe the founders here once their own photo is in.
-  imageAlt: "",
+  image: assetPath("/images/charis/lufule-church.webp"),
+  // The church building stands in until we have a photo of the founders.
+  imageAlt: "Aerial view of the Charis Missionary Church building in Lufule",
+};
+
+export const PRESIDING_PASTOR = {
+  heading: "Our Presiding Pastor",
+  paragraphs: [
+    "Professor A.E. Nesamvuni is our presiding pastor and leads our headquarters in Lufule.",
+    "Pastor Denga serves alongside him as General Overseer, and a pastor cares for each of our sister churches across Southern Africa.",
+  ],
+  image: assetPath("/images/charis/prof-nesamvuni.webp"),
+  imageAlt: "Professor A.E. Nesamvuni preaching at Charis Missionary Church",
 };
 
 /** Locations and presiding pastors from the church's own documents, with leadership updates from the church. */
@@ -438,8 +448,6 @@ export interface ChurchCultureCard {
   primaryHref: string;
   secondaryLabel: string;
   secondaryHref: string;
-  indexClass: string;
-  shadowClass: string;
 }
 
 export const CHURCH_CULTURE_INTRO = {
@@ -456,28 +464,11 @@ export const CHURCH_CULTURE_CARDS: ChurchCultureCard[] = [
     title: "Home Cells",
     description:
       "Home cells are the heartbeat of Charis. Every Monday we meet in small groups to share God's Word, pray and look out for one another. It's where a big church feels like family, and where faith grows in everyday life. Get in touch and we'll help you find a cell.",
-    image: assetPath("/images/church-cards-05.jpg"),
+    image: assetPath("/images/charis/home-cells.webp"),
     primaryLabel: "find a cell",
     primaryHref: emailAbout("Home cells"),
     secondaryLabel: "call us",
     secondaryHref: CONTACT_INFO.phoneHref,
-    indexClass: "is-1",
-    shadowClass: "_1",
-  },
-  {
-    id: "youth",
-    anchorId: "youth",
-    buttonLabel: "youth",
-    title: "Charis Youth",
-    description:
-      "Young people meet on Fridays from 5pm to 6pm and on Sundays from 9am to 9:45am. It's a place to worship, make real friends and discover God's purpose for your life. And every June/July there's the PREMACCO Youth Conference!",
-    image: assetPath("/images/church-cards-04.jpg"),
-    primaryLabel: "directions",
-    primaryHref: CONTACT_INFO.mapsUrl,
-    secondaryLabel: "email",
-    secondaryHref: emailAbout("Charis Youth"),
-    indexClass: "is-2",
-    shadowClass: "_2",
   },
   {
     id: "women",
@@ -486,43 +477,11 @@ export const CHURCH_CULTURE_CARDS: ChurchCultureCard[] = [
     title: "Charis Women",
     description:
       "Every Thursday from 5pm to 6pm, our women gather to worship, pray and encourage one another. Come after a long day and leave with your heart full. You're welcome just as you are.",
-    image: assetPath("/images/church-cards-03.jpg"),
+    image: assetPath("/images/charis/women.webp"),
     primaryLabel: "directions",
     primaryHref: CONTACT_INFO.mapsUrl,
     secondaryLabel: "email",
     secondaryHref: emailAbout("Women's service"),
-    indexClass: "is-3",
-    shadowClass: "_3",
-  },
-  {
-    id: "conferences",
-    anchorId: "conferences",
-    buttonLabel: "conferences",
-    title: "Conferences",
-    description:
-      "Three times a year we come together as one big family: the Jubilee Celebration in April, the PREMACCO Youth Conference in June/July and the Charis Family Conference in September. Bring the whole household!",
-    image: assetPath("/images/soul-nursery-outdoors.webp"),
-    primaryLabel: "ask about it",
-    primaryHref: emailAbout("Church conferences"),
-    secondaryLabel: "call us",
-    secondaryHref: CONTACT_INFO.phoneHref,
-    indexClass: "is-4",
-    shadowClass: "_4",
-  },
-  {
-    id: "prayer",
-    anchorId: "prayer",
-    buttonLabel: "prayer",
-    title: "Prayer",
-    description:
-      "Everything we do starts on our knees. Join us on Wednesdays and Saturdays from 5pm to 6pm, or on Sundays from 9am to 9:45am before the main service. Need prayer? Send us your request.",
-    image: assetPath("/images/church-cards-02.jpg"),
-    primaryLabel: "directions",
-    primaryHref: CONTACT_INFO.mapsUrl,
-    secondaryLabel: "email",
-    secondaryHref: emailAbout("Prayer request"),
-    indexClass: "is-5",
-    shadowClass: "_5",
   },
   {
     id: "fathers",
@@ -531,13 +490,102 @@ export const CHURCH_CULTURE_CARDS: ChurchCultureCard[] = [
     title: "Charis Fathers",
     description:
       "Our fathers meet every Sunday from 9am to 9:45am, before the main service. It's a time for men to grow in the Word, strengthen one another and lead their homes with love.",
-    image: assetPath("/images/church-cards-01.jpg"),
+    image: assetPath("/images/charis/fathers.webp"),
     primaryLabel: "directions",
     primaryHref: CONTACT_INFO.mapsUrl,
     secondaryLabel: "email",
     secondaryHref: emailAbout("Fathers' ministry"),
-    indexClass: "is-6",
-    shadowClass: "_6",
+  },
+  {
+    id: "youth",
+    anchorId: "youth",
+    buttonLabel: "youth",
+    title: "Charis Youth",
+    description:
+      "Young people meet on Fridays from 5pm to 6pm and on Sundays from 9am to 9:45am. It's a place to worship, make real friends and discover God's purpose for your life. And every June/July there's the PREMACCO Youth Conference!",
+    image: assetPath("/images/charis/youth.webp"),
+    primaryLabel: "directions",
+    primaryHref: CONTACT_INFO.mapsUrl,
+    secondaryLabel: "email",
+    secondaryHref: emailAbout("Charis Youth"),
+  },
+  {
+    id: "children",
+    anchorId: "children",
+    buttonLabel: "children",
+    title: "Charis Children",
+    description:
+      "Children aren't just the church of tomorrow, they're part of our family today. We help them know Jesus, learn His Word and praise Him with their whole hearts. Bring your little ones along and come say hello.",
+    image: assetPath("/images/charis/children.webp"),
+    primaryLabel: "ask about it",
+    primaryHref: emailAbout("Children's ministry"),
+    secondaryLabel: "directions",
+    secondaryHref: CONTACT_INFO.mapsUrl,
+  },
+  {
+    id: "worship",
+    anchorId: "worship",
+    buttonLabel: "worship",
+    title: "Worship",
+    description:
+      "We were made to praise God, in spirit and in truth. Our singers and musicians lead the whole church in lively, heartfelt worship. Do you sing or play an instrument? There's room for you on the team.",
+    image: assetPath("/images/charis/worship.webp"),
+    primaryLabel: "join the team",
+    primaryHref: emailAbout("Worship team"),
+    secondaryLabel: "directions",
+    secondaryHref: CONTACT_INFO.mapsUrl,
+  },
+  {
+    id: "single-parents-elderly",
+    anchorId: "single-parents-elderly",
+    buttonLabel: "single parents & elderly",
+    title: "Single Parents & Elderly",
+    description:
+      "Nobody should have to walk alone. We stand with single parents and honour our elders with prayer, friendship and practical care. If you or someone you love needs support, please reach out.",
+    image: assetPath("/images/charis/single-parents-elderly.webp"),
+    primaryLabel: "get in touch",
+    primaryHref: emailAbout("Single parents and elderly ministry"),
+    secondaryLabel: "call us",
+    secondaryHref: CONTACT_INFO.phoneHref,
+  },
+  {
+    id: "family-life",
+    anchorId: "family-life",
+    buttonLabel: "family life",
+    title: "Family Life",
+    description:
+      "Strong homes make a strong church. We encourage couples, parents and children to put God at the centre of family life, and every September we gather for the Charis Family Conference.",
+    image: assetPath("/images/charis/family-life.webp"),
+    primaryLabel: "ask about it",
+    primaryHref: emailAbout("Family life ministry"),
+    secondaryLabel: "call us",
+    secondaryHref: CONTACT_INFO.phoneHref,
+  },
+  {
+    id: "prayer",
+    anchorId: "prayer",
+    buttonLabel: "prayer",
+    title: "Prayer",
+    description:
+      "Everything we do starts on our knees. Join us on Wednesdays and Saturdays from 5pm to 6pm, or on Sundays from 9am to 9:45am before the main service. Need prayer? Send us your request.",
+    image: assetPath("/images/charis/prayer.webp"),
+    primaryLabel: "directions",
+    primaryHref: CONTACT_INFO.mapsUrl,
+    secondaryLabel: "email",
+    secondaryHref: emailAbout("Prayer request"),
+  },
+  {
+    id: "conferences",
+    anchorId: "conferences",
+    buttonLabel: "conferences",
+    title: "Conferences",
+    description:
+      "Three times a year we come together as one big family: the Jubilee Celebration in April, the PREMACCO Youth Conference in June/July and the Charis Family Conference in September. Bring the whole household!",
+    image: assetPath("/images/charis/conferences.webp"),
+    primaryLabel: "ask about it",
+    primaryHref: emailAbout("Church conferences"),
+    secondaryLabel: "call us",
+    secondaryHref: CONTACT_INFO.phoneHref,
   },
 ];
 
@@ -548,8 +596,8 @@ export const CONTACT_VISIT_INTRO = {
   heading: "What’s it like?",
   description:
     "Lively worship, honest prayer and God's Word for real life. Whoever you are and whatever your story, there's grace for you here. Here's what to expect when you join us at Charis.",
-  image: assetPath("/images/soul-church-auditorium.webp"),
-  imageAlt: "People talking together at church",
+  image: assetPath("/images/charis/contact-worship.webp"),
+  imageAlt: "The Charis worship team singing on stage",
 };
 
 export const VISIT_FAQS: FaqItem[] = [
@@ -611,7 +659,7 @@ export const ACCESSIBILITY_CARD = {
   emailHref: emailAbout("Accessibility"),
   phoneHref: CONTACT_INFO.phoneHref,
   maskSvg: assetPath("/images/second-image-mask.svg"),
-  image: assetPath("/images/union.jpg"),
+  image: assetPath("/images/charis/accessibility.webp"),
   imageAlt: "People enjoying a church service together",
 };
 

@@ -366,7 +366,7 @@ to{transform:rotate(360deg)}
 .w-dyn-hide,.w-dyn-bind-empty,.w-condition-invisible{display:none!important}
 .wf-layout-layout{display:grid}
 .w-layout-grid{grid-row-gap:16px;grid-column-gap:16px;grid-template-rows:auto auto;grid-template-columns:1fr 1fr;grid-auto-columns:1fr;display:grid}
-:root{--black:black;--white:white;--linen:#e8e1d8;--gainsboro:#e9e7e7;--white-2:#fcfcfc;--white-smoke:#f8f6f6;--black-2:#292927;--black-3:#1d1d1b;--cornflower-blue:#80aff5;--wheat:#d7c8b1}
+:root{--black:black;--white:white;--linen:#e6e8ea;--gainsboro:#e9e7e7;--white-2:#fcfcfc;--white-smoke:#f8f6f6;--black-2:#22262a;--black-3:#1a1d20;--cornflower-blue:#80aff5;--wheat:#c8cdd2}
 .w-checkbox{margin-bottom:5px;padding-left:20px;display:block}
 .w-checkbox:before{content:" ";grid-area:1/1/2/2;display:table}
 .w-checkbox:after{content:" ";clear:both;grid-area:1/1/2/2;display:table}

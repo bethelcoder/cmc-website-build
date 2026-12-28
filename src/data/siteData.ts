@@ -42,7 +42,7 @@ export const SITE_META = {
   title: "Charis Missionary Church | Thohoyandou, Limpopo",
   description:
     "Charis Missionary Church is a Spirit-empowered church family in Lufule, Thohoyandou. Charis means grace, and there's a place here for you. Join us on Sundays at 10am.",
-  ogImage: assetPath("/images/og-image.jpg"),
+  ogImage: assetPath("/images/charis/og-image.jpg"),
   favicon: assetPath("/images/favicon.png"),
   webclip: assetPath("/images/webclip.png"),
 };
@@ -205,8 +205,8 @@ export const SUBJECT_FORMS: SubjectFormItem[] = [
 export const WELCOME_CONTENT = {
   heading: "Welcome Home",
   body: "Charis means grace, and grace has a place for everyone. We're a Spirit-empowered church family in Lufule, Thohoyandou, and we'd love to worship with you this Sunday!",
-  image: assetPath("/images/soul-church-auditorium.webp"),
-  imageAlt: "People talking together at church",
+  image: assetPath("/images/charis/welcome.webp"),
+  imageAlt: "Three smiling women from Charis Missionary Church",
 };
 
 /** Scroll-animated mission section: small centre phrase and three giant words. */

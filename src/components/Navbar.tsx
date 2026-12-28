@@ -72,7 +72,7 @@ export default function Navbar() {
       if (ovEl) {
         gsap.to(ovEl, {
           opacity: 1,
-          backgroundColor: "#d7c8b1",
+          backgroundColor: "#c8cdd2",
           width: "240vmax",
           height: "240vmax",
           x: "8em",

@@ -495,9 +495,9 @@ textarea:focus-visible {
   color: #000000;
 }
 
-/* Solid sand-beige mega menu backdrop matching original rgb(215, 200, 177) */
+/* Solid cool-stone mega menu backdrop */
 .mega-menu-wrapper {
-  background-color: #d7c8b1;
+  background-color: #c8cdd2;
 }
 
 /* Ensure crisp white circular slider arrows on desktop hero card; transparent on mobile */
@@ -581,6 +581,19 @@ body.no-scroll .nav-bottom-container {
 /* /church-culture stacked cards */
 .church-cards-parent {
   pointer-events: none;
+}
+
+/* Each card sits slightly lower than the last, 6.2vh in total like the original. */
+@media screen and (min-width: 768px) {
+  .church-cards-parent {
+    top: calc(var(--stack, 0) * 6.2vh);
+    margin-bottom: calc(var(--stack, 0) * -6.2vh);
+  }
+}
+
+/* A second photo-and-text block in the same white section */
+.white-component.is-stacked {
+  margin-top: 6em;
 }
 
 .church-cards {

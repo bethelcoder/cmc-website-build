@@ -142,7 +142,7 @@ export default function NotFoundRiddle() {
                 fontSize: "1.2em",
                 fontWeight: 500,
                 color: "#000000",
-                backgroundColor: "#e8e1d8",
+                backgroundColor: "#e6e8ea",
                 padding: "0.75em 1.2em",
                 borderRadius: "100vw",
                 display: "inline-block",

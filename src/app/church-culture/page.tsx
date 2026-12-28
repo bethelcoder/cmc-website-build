@@ -11,7 +11,7 @@ import { CHURCH_CULTURE_INTRO } from "@/data/pagesData";
 export const metadata: Metadata = {
   title: "Church Culture | Charis Missionary Church",
   description:
-    "Home cells, prayer, youth, women, fathers and yearly conferences. See what life is like at Charis Missionary Church in Thohoyandou, and find your place.",
+    "Home cells, prayer, worship, and ministries for women, fathers, youth, children and families. See what life is like at Charis Missionary Church in Thohoyandou, and find your place.",
 };
 
 export default function ChurchCulturePage() {

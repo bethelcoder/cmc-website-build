@@ -4,6 +4,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Cards stop shrinking here, as deep as the original six-card stack goes. */
+const MAX_DEPTH = 6;
+
 interface StackedCardsOptions {
   /** Cards to animate, in stacking order. */
   selector: string;
@@ -47,7 +50,7 @@ export function useStackedCards(
         const duration = end - start;
         const darken = darkenLastStep || step < steps.length - 1;
         cards.slice(0, step + 1).forEach((card, i) => {
-          const depth = step - i + 1;
+          const depth = Math.min(step - i + 1, MAX_DEPTH);
           tl.to(card, { scale: 1 - depth * 0.05, duration }, start);
           if (darken) {
             tl.to(

@@ -1,19 +1,18 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { CHURCH_CULTURE_CARDS } from "@/data/pagesData";
 import { useStackedCards } from "@/hooks/useStackedCards";
 
-// Timings from Webflow IX2 a-23 "Church cards 3D".
-const STACK_STEPS = [
-  { start: 0, end: 10 },
-  { start: 13, end: 23 },
-  { start: 26, end: 36 },
-  { start: 39, end: 49 },
-  { start: 52, end: 62 },
-  { start: 65, end: 75 },
-];
+// Webflow IX2 a-23 "Church cards 3D" gives each of its 6 cards 13% of the scroll
+// range and animates for 10%. The range is one screen longer than the number of
+// cards, so scale those timings to keep the same pace with more cards.
+const PACE = 7 / (CHURCH_CULTURE_CARDS.length + 1);
+const STACK_STEPS = CHURCH_CULTURE_CARDS.map((_, i) => ({
+  start: i * 13 * PACE,
+  end: (i * 13 + 10) * PACE,
+}));
 
 export default function ChurchCultureCardsSection() {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -44,7 +43,7 @@ export default function ChurchCultureCardsSection() {
       <div className="church-track border-bottom">
         <div className="chruch-camera">
           <div ref={wrapperRef} className="church-cards-wrapper">
-            {CHURCH_CULTURE_CARDS.map((card) => {
+            {CHURCH_CULTURE_CARDS.map((card, i) => {
               const renderAction = (
                 href: string,
                 label: string,
@@ -74,9 +73,14 @@ export default function ChurchCultureCardsSection() {
                 <div
                   key={card.id}
                   id={card.anchorId}
-                  className={`church-cards-parent ${card.indexClass}`}
+                  className="church-cards-parent"
+                  style={
+                    {
+                      "--stack": i / (CHURCH_CULTURE_CARDS.length - 1),
+                    } as CSSProperties
+                  }
                 >
-                  <div className={`church-cards ${card.indexClass}`}>
+                  <div className="church-cards">
                     <div className="church-content-wrapper">
                       <h3 className="cards-title">
                         {card.titleBreak ? (
@@ -110,9 +114,9 @@ export default function ChurchCultureCardsSection() {
                       src={card.image}
                       loading="lazy"
                       alt={card.title}
-                      className={`church-image-card-wrapper ${card.indexClass}`}
+                      className="church-image-card-wrapper"
                     />
-                    <div className={`card-shadow ${card.shadowClass}`} />
+                    <div className="card-shadow" />
                   </div>
                 </div>
               );
