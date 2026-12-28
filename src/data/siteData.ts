@@ -39,25 +39,27 @@ export interface SubjectFormItem {
 }
 
 export const SITE_META = {
-  title: "SOUL Church",
+  title: "Charis Missionary Church | Thohoyandou, Limpopo",
   description:
-    "SOUL Church is a vibrant and friendly church in the beautiful city of Norwich. We love Jesus and we love people. We'd love to see you here soon!",
+    "Charis Missionary Church is a Spirit-empowered church family in Lufule, Thohoyandou. Charis means grace, and there's a place here for you. Join us on Sundays at 10am.",
   ogImage: assetPath("/images/og-image.jpg"),
   favicon: assetPath("/images/favicon.png"),
   webclip: assetPath("/images/webclip.png"),
 };
 
 export const CONTACT_INFO = {
-  name: "SOUL CHURCH",
-  address: "4 Mason Rd, NR6 6RF",
-  email: "info@soulchurch.com",
-  emailMailto: "mailto:info@soulchurch.com?subject=Soul%20church%20website",
-  phoneDisplay: "01603 488880",
-  footerPhoneDisplay: "01234 567890",
-  phoneHref: "tel:01603488880",
-  mapsUrl: "https://goo.gl/maps/3c1aBRPsRzCHukXj6",
-  watchOnlineUrl:
-    "https://www.youtube.com/playlist?list=PLOLrTKvnU-5FHzPm5O2cz8qM1AlXv2PMS",
+  name: "CHARIS MISSIONARY CHURCH",
+  address: "Lufule 1 Village, Thohoyandou, Limpopo",
+  postalAddress: "PO Box 118, Thohoyandou, 0950",
+  email: "charismissionarychurch@live.com",
+  emailMailto: "mailto:charismissionarychurch@live.com?subject=Website%20enquiry",
+  phoneDisplay: "076 649 6585",
+  phoneHref: "tel:+27766496585",
+  officePhoneDisplay: "076 332 4978",
+  officePhoneHref: "tel:+27763324978",
+  mapsUrl:
+    "https://maps.google.com/?q=Lufule+1+Village,+Thohoyandou,+Limpopo,+South+Africa",
+  watchOnlineUrl: "https://www.youtube.com/@charismissionarychurchinte4845",
   creditLabel: "Kabarza Studio",
   creditUrl: "https://www.kabarza.com/",
 };
@@ -94,54 +96,56 @@ export const MEGA_MENU_LINKS: NavMenuItem[] = [
   { label: "Giving", href: "/give", className: "is-2" },
   { label: "Connect", href: "/connect", className: "is-6" },
   { label: "About us", href: "/about-us", className: "is-3" },
-  { label: "Church life", href: "/church-life", className: "is-4" },
+  { label: "Church culture", href: "/church-culture", className: "is-4" },
   { label: "Contact us", href: "/contact-us", className: "is-5" },
 ];
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: "follow-jesus",
-    title: "Follow Jesus",
+    id: "sundays",
+    title: "Sundays at Charis",
     description:
-      "Our 7-week discipleship course is back – if you are new to faith, this is for you! Starting 21st May",
-    buttonLabel: "Sign Up",
-    buttonHref: "https://soul.churchsuite.com/events/blnt9kkn",
+      "Come as you are and worship with us. Our main service starts at 10am every Sunday, and there's a seat with your name on it.",
+    buttonLabel: "Plan a visit",
+    buttonHref: "/contact-us",
     image: assetPath("/images/hero-image-02.jpg"),
   },
   {
-    id: "fundraiser-kit",
-    title: "Miracles in May Fundraiser Kit",
+    id: "jubilee-celebration",
+    title: "Jubilee Celebration",
     description:
-      "Looking for ways to get involved with the Miracles in May fundraiser? Get all the information in our handy guide.",
-    buttonLabel: "Get the guide",
+      "Every April our church family comes together to thank God for His grace. Come and celebrate with us!",
+    buttonLabel: "Ask about it",
     buttonHref:
-      "https://www.dropbox.com/s/3ljy9juk0tvq09f/SOULFundraisingtoolkit23.pdf?dl=0",
+      "mailto:charismissionarychurch@live.com?subject=Jubilee%20Celebration",
     image: assetPath("/images/hero-image-01.jpg"),
   },
   {
-    id: "open-home-23",
-    title: "Open Home 23",
+    id: "premacco",
+    title: "PREMACCO Youth Conference",
     description:
-      "This is an opportunity for us as SOUL Church to open our home to other churches, to inspire and equip leaders and pastors to see their churches grow and flourish.",
-    buttonLabel: "Register here",
-    buttonHref: "https://soul.churchsuite.com/events/x4ltgudy",
+      "Calling all young people! Join us in June/July to worship, grow in the Word and live out your faith with zeal.",
+    buttonLabel: "Ask about it",
+    buttonHref:
+      "mailto:charismissionarychurch@live.com?subject=PREMACCO%20Youth%20Conference",
     useVideo: true,
   },
   {
-    id: "miracles-in-may",
-    title: "Miracles in May",
+    id: "family-conference",
+    title: "Charis Family Conference",
     description:
-      "Get involved with our fundraising month in May for our new building.",
-    buttonLabel: "Learn more",
-    buttonHref: "https://www.justgiving.com/campaign/MiM2023",
+      "One faith, one family. Bring yours along as we gather around God's Word every September.",
+    buttonLabel: "Ask about it",
+    buttonHref:
+      "mailto:charismissionarychurch@live.com?subject=Charis%20Family%20Conference",
     useVideo: true,
   },
 ];
 
-export const SERVICE_TIMES = ["9am", "11am", "5pm"];
+export const SERVICE_TIMES = ["9am", "10am"];
 
-export const NAVBAR_MARQUEE_TEXT = "Donate to Miracles in May – ";
-export const NAVBAR_MARQUEE_HREF = "https://www.justgiving.com/campaign/MiM2023";
+export const NAVBAR_MARQUEE_TEXT = "Join us this Sunday at 10am – ";
+export const NAVBAR_MARQUEE_HREF = CONTACT_INFO.mapsUrl;
 
 export const SUBJECT_FORMS: SubjectFormItem[] = [
   {
@@ -150,7 +154,7 @@ export const SUBJECT_FORMS: SubjectFormItem[] = [
     description:
       "We’re here to help as you begin your faith journey following Jesus.",
     wrapperClass: "is-new-to-faith",
-    email: "info@soulchurch.com",
+    email: "charismissionarychurch@live.com",
     formName: "New to Faith Form",
     checkboxId: "New-To-Faith-Checkbox",
     namePlaceholder: "Name",
@@ -163,7 +167,7 @@ export const SUBJECT_FORMS: SubjectFormItem[] = [
     description:
       "Let us know your prayer request and our prayer team will be praying with you.",
     wrapperClass: "is-prayer",
-    email: "info@soulchurch.com",
+    email: "charismissionarychurch@live.com",
     formName: "Prayer Form",
     checkboxId: "Prayer-Checkbox",
     namePlaceholder: "Name",
@@ -176,7 +180,7 @@ export const SUBJECT_FORMS: SubjectFormItem[] = [
     description:
       "Share your praise reports here so we as a church can celebrate with you.",
     wrapperClass: "is-praise",
-    email: "info@soulchurch.com",
+    email: "charismissionarychurch@live.com",
     formName: "Praise Form",
     checkboxId: "Praise-Checkbox",
     namePlaceholder: "Name",
@@ -187,9 +191,9 @@ export const SUBJECT_FORMS: SubjectFormItem[] = [
     id: "general-enquiry",
     title: "General Enquiry",
     description:
-      "This is a general enquiries form and our team will get back to you within 48 hours.",
+      "Have a question about Charis? Ask us here. We'd love to hear from you.",
     wrapperClass: "is-general-enquiry",
-    email: "info@soulchurch.com",
+    email: "charismissionarychurch@live.com",
     formName: "General Enquiry Form",
     checkboxId: "General-Enquiry-Checkbox",
     namePlaceholder: "Name",
@@ -200,9 +204,18 @@ export const SUBJECT_FORMS: SubjectFormItem[] = [
 
 export const WELCOME_CONTENT = {
   heading: "Welcome Home",
-  body: "SOUL Church is a vibrant and friendly church in the beautiful city of Norwich. We love Jesus and we love people. We'd love to see you here soon!",
+  body: "Charis means grace, and grace has a place for everyone. We're a Spirit-empowered church family in Lufule, Thohoyandou, and we'd love to worship with you this Sunday!",
   image: assetPath("/images/soul-church-auditorium.webp"),
-  imageAlt: "SOUL Church Auditorium",
+  imageAlt: "People talking together at church",
+};
+
+/** Scroll-animated mission section: small centre phrase and three giant words. */
+export const MISSION_CONTENT = {
+  phrase: [
+    ["our", "name", "is"],
+    ["our", "mission"],
+  ],
+  words: ["grace", "for", "all"],
 };
 
 export const HOW_WE_DO_CHURCH_CARDS: ChurchCard[] = [
@@ -210,23 +223,24 @@ export const HOW_WE_DO_CHURCH_CARDS: ChurchCard[] = [
     id: "services",
     title: "Services",
     description:
-      "With accessible parking, a SEN room and more, everyone is welcome. Click below to find out what to expect when you visit us.",
+      "Sundays start at 9am with prayer, youth and fathers' ministries. Then we all come together for the main service at 10am.",
     buttonLabel: "learn more",
     buttonHref: "/contact-us",
   },
   {
-    id: "pastoral-care",
-    title: "Pastoral Care",
+    id: "prayer",
+    title: "Prayer",
     description:
-      "Looking for prayer support? Our pastoral care team is on hand to pray with you. Submit your prayer requests here.",
+      "We pray together every Wednesday and Saturday from 5pm to 6pm. Can't make it? Send us your prayer request.",
     buttonLabel: "Email us",
-    buttonHref: "mailto:pastoral@soulchurch.com",
+    buttonHref:
+      "mailto:charismissionarychurch@live.com?subject=Prayer%20request",
   },
   {
     id: "connect",
     title: "Connect",
     description:
-      "We're big on friendship and community, so we run lots of groups where you can connect with like-minded people.",
+      "Church is more than a Sunday. Every Monday we meet in home cells, where friendships grow and nobody walks alone.",
     buttonLabel: "learn more",
     buttonHref: "/connect",
   },
@@ -234,7 +248,7 @@ export const HOW_WE_DO_CHURCH_CARDS: ChurchCard[] = [
     id: "grow",
     title: "Grow",
     description:
-      "We love our amazing Dream Team! There are so many opportunities at SOUL for volunteers – and it’s a great way to meet people too.",
+      "God has a purpose for you. Through discipleship and serving, we help one another reach our full potential in Christ.",
     buttonLabel: "learn more",
     buttonHref: "/connect",
   },
@@ -242,25 +256,27 @@ export const HOW_WE_DO_CHURCH_CARDS: ChurchCard[] = [
     id: "generations",
     title: "Generations",
     description:
-      "From tots to teens and beyond, we have groups for every age. You’re never too young or too old to be part of SOUL Church!",
+      "Women meet on Thursdays, youth on Fridays and fathers on Sunday mornings. Whatever your age, you belong at Charis!",
     buttonLabel: "learn more",
-    buttonHref: "/church-life",
+    buttonHref: "/church-culture",
   },
   {
-    id: "foundation",
-    title: "Foundation",
+    id: "develop-africa-focus",
+    title: "Develop Africa",
     description:
-      "SOUL Foundation is our outreach arm, meeting the needs of the people in Norwich and showing them Jesus' love.",
+      "Develop Africa Focus is how we serve our community, taking on poverty and underdevelopment with the love of Jesus.",
     buttonLabel: "get involved",
-    buttonHref: "https://www.soulfoundation.org.uk/",
+    buttonHref:
+      "mailto:charismissionarychurch@live.com?subject=Develop%20Africa%20Focus",
   },
 ];
 
 export const VALUES_MARQUEE = [
-  "Christ Centred",
-  "People Empowering",
-  "Life Giving",
-  "Outward Focused",
+  "Worship God",
+  "Share the Gospel",
+  "Make Disciples",
+  "Build Fellowship",
+  "Serve the World",
 ];
 
 export const FOOTER_LINKS = [
@@ -268,7 +284,7 @@ export const FOOTER_LINKS = [
   { label: "Homepage", href: "/", isCurrent: true },
   { label: "About", href: "/about-us" },
   { label: "Giving", href: "/give" },
-  { label: "Church Life", href: "/church-life" },
+  { label: "Church Culture", href: "/church-culture" },
   { label: "Contact us", href: "/contact-us" },
   {
     label: "New Build",

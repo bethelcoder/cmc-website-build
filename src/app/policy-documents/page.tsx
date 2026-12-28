@@ -23,7 +23,7 @@ export default function PolicyDocumentsPage() {
         <section className="section bg-wheat border-bottom">
           <div className="container-md">
             <div className="policy-doc-container">
-              <h1 className="faq-heading">Policy Documents</h1>
+              <h1 className="text-size-h1">Policy Documents</h1>
               <div className="policy-doc-buttons-wrapper">
                 {POLICY_DOCUMENTS.map((doc) => (
                   <a

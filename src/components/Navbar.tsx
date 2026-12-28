@@ -178,9 +178,9 @@ export default function Navbar() {
           className="navbar-logo-wrap w-nav-brand w--current"
         >
           <img
-            src={assetPath("/images/white-logo.svg")}
+            src={assetPath("/images/charis-logo.png")}
             width={98}
-            alt="SOUL Church"
+            alt="Charis Missionary Church"
             className="navbar-logo"
           />
         </Link>

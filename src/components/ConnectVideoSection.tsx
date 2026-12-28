@@ -131,7 +131,7 @@ export default function ConnectVideoSection() {
                     frameBorder="0"
                     allowFullScreen
                     allow="autoplay; encrypted-media"
-                    title="Connect at SOUL Church"
+                    title="Get connected video"
                   />
                 )}
               </div>
@@ -154,7 +154,7 @@ export default function ConnectVideoSection() {
                   <div className="video_cover-media">
                     <img
                       src={CONNECT_VIDEO_CONTENT.thumbnail}
-                      alt="Connect at SOUL Church"
+                      alt=""
                       className="video_thumbnail-image"
                     />
                   </div>

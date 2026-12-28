@@ -4,42 +4,42 @@ import PageTransition from "@/components/PageTransition";
 import Navbar from "@/components/Navbar";
 import SubpageHero from "@/components/SubpageHero";
 import BottomNav from "@/components/BottomNav";
-import ChurchLifeCardsSection from "@/components/ChurchLifeCardsSection";
+import ChurchCultureCardsSection from "@/components/ChurchCultureCardsSection";
 import Footer from "@/components/Footer";
-import { CHURCH_LIFE_INTRO } from "@/data/pagesData";
+import { CHURCH_CULTURE_INTRO } from "@/data/pagesData";
 
 export const metadata: Metadata = {
-  title: "Church Life — SOUL Church",
+  title: "Church Culture | Charis Missionary Church",
   description:
-    "There’s so much more to church than Sunday services. Read on to find out about SOUL Kids, Youth, Young Adults, Nursery, Chapel, and Wellbeing Wednesday.",
+    "Home cells, prayer, youth, women, fathers and yearly conferences. See what life is like at Charis Missionary Church in Thohoyandou, and find your place.",
 };
 
-export default function ChurchLifePage() {
+export default function ChurchCulturePage() {
   return (
     <div className="page-wrapper">
       <SmoothScroll />
-      <PageTransition subtitle="church life" />
+      <PageTransition subtitle="church culture" />
 
       <main className="page-main">
         <Navbar />
         <SubpageHero
-          title="church life"
+          title="church culture"
           bgClass="bg-linen"
           sizeClass="is-md"
           image="/images/church-life-hero-img.webp"
-          imageAlt="Church life at SOUL Church"
+          imageAlt="The church gathered for worship"
         />
         <BottomNav />
 
         <section className="section bg-linen">
           <div className="top-cover bg-linen is-fix" />
           <div className="church-title-container">
-            <h2 className="cards-title">{CHURCH_LIFE_INTRO.heading}</h2>
-            <p className="p-md">{CHURCH_LIFE_INTRO.description}</p>
+            <h2 className="cards-title">{CHURCH_CULTURE_INTRO.heading}</h2>
+            <p className="p-md">{CHURCH_CULTURE_INTRO.description}</p>
           </div>
         </section>
 
-        <ChurchLifeCardsSection />
+        <ChurchCultureCardsSection />
         <Footer />
       </main>
     </div>

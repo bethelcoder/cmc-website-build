@@ -1,11 +1,30 @@
+"use client";
+
+import { useRef } from "react";
 import { GIVE_TOWARDS_CARDS } from "@/data/pagesData";
+import { useStackedCards } from "@/hooks/useStackedCards";
+
+// Timings from Webflow IX2 a-28 "Give towards cards 3D" (desktop only).
+const STACK_STEPS = [
+  { start: 0, end: 12 },
+  { start: 14, end: 26 },
+  { start: 28, end: 40 },
+];
 
 export default function GiveTowardsSection() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  useStackedCards(wrapperRef, {
+    selector: ".give-towards-parent",
+    steps: STACK_STEPS,
+    media: "(min-width: 992px)",
+  });
+
   return (
     <section className="section bg-linen border-bottom">
       <div className="container-md">
-        <div className="get-towards-wrapper">
-          <h2 className="faq-heading">give towards...</h2>
+        <div ref={wrapperRef} className="get-towards-wrapper">
+          <h2 className="text-size-h1">Give towards...</h2>
 
           {GIVE_TOWARDS_CARDS.map((card) => (
             <div

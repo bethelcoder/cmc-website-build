@@ -183,8 +183,8 @@ export default function NotFoundRiddle() {
           <Link href="/" className="button w-button">
             Back to Home
           </Link>
-          <Link href="/church-life" className="button transparent-style w-button">
-            Church Life
+          <Link href="/church-culture" className="button transparent-style w-button">
+            Church Culture
           </Link>
         </div>
       </div>

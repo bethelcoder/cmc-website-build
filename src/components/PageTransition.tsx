@@ -69,7 +69,7 @@ export default function PageTransition({
               ref={text1Ref}
               className="page-transition-text is-soul-church is--home"
             >
-              soul church
+              charis
             </div>
           </div>
           <div className="transition-text-wrap is-transition">

@@ -1,11 +1,33 @@
-import Link from "next/link";
-import { CHURCH_LIFE_CARDS } from "@/data/pagesData";
+"use client";
 
-export default function ChurchLifeCardsSection() {
+import { useRef } from "react";
+import Link from "next/link";
+import { CHURCH_CULTURE_CARDS } from "@/data/pagesData";
+import { useStackedCards } from "@/hooks/useStackedCards";
+
+// Timings from Webflow IX2 a-23 "Church cards 3D".
+const STACK_STEPS = [
+  { start: 0, end: 10 },
+  { start: 13, end: 23 },
+  { start: 26, end: 36 },
+  { start: 39, end: 49 },
+  { start: 52, end: 62 },
+  { start: 65, end: 75 },
+];
+
+export default function ChurchCultureCardsSection() {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  useStackedCards(wrapperRef, {
+    selector: ".church-cards",
+    steps: STACK_STEPS,
+    darkenLastStep: false,
+  });
+
   return (
     <section className="section bg-linen">
       <div className="church-buttons-wrpaper">
-        {CHURCH_LIFE_CARDS.map((card) => (
+        {CHURCH_CULTURE_CARDS.map((card) => (
           <a
             key={`btn-${card.id}`}
             href={`#${card.anchorId}`}
@@ -21,8 +43,8 @@ export default function ChurchLifeCardsSection() {
 
       <div className="church-track border-bottom">
         <div className="chruch-camera">
-          <div className="church-cards-wrapper">
-            {CHURCH_LIFE_CARDS.map((card) => {
+          <div ref={wrapperRef} className="church-cards-wrapper">
+            {CHURCH_CULTURE_CARDS.map((card) => {
               const renderAction = (
                 href: string,
                 label: string,

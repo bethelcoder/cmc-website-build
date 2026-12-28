@@ -14,9 +14,9 @@ import {
 } from "@/data/pagesData";
 
 export const metadata: Metadata = {
-  title: "Contact Us & Plan Your Visit — SOUL Church",
+  title: "Contact Us & Plan Your Visit | Charis Missionary Church",
   description:
-    "Whoever you are and wherever you’re from, we want you to feel at home from the moment you walk through the door.",
+    "Plan your visit to Charis Missionary Church in Lufule, Thohoyandou. Sunday service times, directions, contact details and what to expect.",
 };
 
 export default function ContactUsPage() {
@@ -57,7 +57,7 @@ export default function ContactUsPage() {
           <div className="top-cover bg-linen" />
           <div className="container-md">
             <div className="faq-component">
-              <h2 className="faq-heading">FAQs</h2>
+              <h2 className="text-size-h1">FAQs</h2>
               <div className="faq-container">
                 <FaqAccordion items={VISIT_FAQS} />
               </div>

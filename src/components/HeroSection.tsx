@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import Splide from "@splidejs/splide";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -139,14 +140,21 @@ export default function HeroSection() {
                   </div>
                   <div className="splide-button-content-wrap">
                     <p className="p-md is-splide">{slide.description}</p>
-                    <a
-                      href={slide.buttonHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="button is-splide w-button"
-                    >
-                      {slide.buttonLabel}
-                    </a>
+                    {slide.buttonHref.startsWith("/") ? (
+                      <Link
+                        href={slide.buttonHref}
+                        className="button is-splide w-button"
+                      >
+                        {slide.buttonLabel}
+                      </Link>
+                    ) : (
+                      <a
+                        href={slide.buttonHref}
+                        className="button is-splide w-button"
+                      >
+                        {slide.buttonLabel}
+                      </a>
+                    )}
                   </div>
                 </li>
               ))}

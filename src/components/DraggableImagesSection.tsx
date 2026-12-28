@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import SmartLink from "@/components/SmartLink";
 import type { DraggableImageItem } from "@/data/pagesData";
 
 interface DraggableImagesSectionProps {
@@ -78,7 +79,7 @@ export default function DraggableImagesSection({
         <div className="container-md">
           <div className="dragable-wrapper">
             <h2
-              className={`super-text_dragable ${
+              className={`text-size-h1 dragable-heading ${
                 headingAlign === "right" ? "text-align-right" : "is-left"
               }`}
             >
@@ -89,14 +90,9 @@ export default function DraggableImagesSection({
 
             <div className="dragable-left-col">
               <p>{description}</p>
-              <a
-                href={buttonHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button m-t-md w-button"
-              >
+              <SmartLink href={buttonHref} className="button m-t-md w-button">
                 {buttonLabel}
-              </a>
+              </SmartLink>
             </div>
 
             {images.map((img) => {

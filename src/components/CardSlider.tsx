@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Splide from "@splidejs/splide";
+import SmartLink from "@/components/SmartLink";
 import { assetPath } from "@/lib/assetPath";
 
 export interface SliderCardItem {
@@ -112,22 +113,12 @@ export default function CardSlider({
                       <p>{item.description}</p>
                     </div>
                     {item.buttonLabel && item.buttonHref && (
-                      <a
+                      <SmartLink
                         href={item.buttonHref}
-                        target={
-                          item.buttonHref.startsWith("mailto:")
-                            ? undefined
-                            : "_blank"
-                        }
-                        rel={
-                          item.buttonHref.startsWith("mailto:")
-                            ? undefined
-                            : "noopener noreferrer"
-                        }
                         className="button ghost-style w-button"
                       >
                         {item.buttonLabel}
-                      </a>
+                      </SmartLink>
                     )}
                   </li>
                 )

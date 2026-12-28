@@ -54,12 +54,12 @@ export default function GivePage() {
           <div id="other-ways-to-give" className="top-cover bg-linen" />
           <div className="container-md">
             <div className="faq-component">
-              <h2 className="faq-heading">
+              <h2 className="text-size-h1">
                 Other
                 <br />
                 ways
                 <br />
-                to give
+                to&nbsp;give
               </h2>
               <div className="faq-container">
                 <FaqAccordion items={GIVE_FAQS} />

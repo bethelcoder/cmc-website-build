@@ -48,10 +48,16 @@ export default function Footer() {
               <br />
               {CONTACT_INFO.address}
               <br />
+              {CONTACT_INFO.postalAddress}
+              <br />
               <a href={CONTACT_INFO.emailMailto}>{CONTACT_INFO.email}</a>
               <br />
               <a href={CONTACT_INFO.phoneHref}>
-                {CONTACT_INFO.footerPhoneDisplay}
+                {CONTACT_INFO.phoneDisplay}
+              </a>
+              <br />
+              <a href={CONTACT_INFO.officePhoneHref}>
+                Office: {CONTACT_INFO.officePhoneDisplay}
               </a>
             </p>
             <p className="footer-links is-k">
@@ -145,7 +151,7 @@ export default function Footer() {
                 </label>
                 <p className="footer-links">
                   Sign up for our newsletter to find out more about what&apos;s
-                  happening at SOUL Church!
+                  happening at Charis Missionary Church!
                 </p>
               </div>
               <div className="form-box">
@@ -192,7 +198,7 @@ export default function Footer() {
                     style={{ opacity: 0, position: "absolute", zIndex: -1 }}
                   />
                   <span className="w-form-label">
-                    I accept Soul Church&apos;s privacy policy
+                    I accept the privacy policy
                   </span>
                 </label>
                 <button type="submit" className="button is-submit w-button">

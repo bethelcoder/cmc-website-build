@@ -1,4 +1,8 @@
+import { CONTACT_INFO } from "@/data/siteData";
 import { assetPath } from "@/lib/assetPath";
+
+const emailAbout = (subject: string) =>
+  `mailto:${CONTACT_INFO.email}?subject=${encodeURIComponent(subject)}`;
 
 export interface FaqItem {
   id: string;
@@ -24,10 +28,10 @@ export interface GiveTowardsCard {
   imgFitClass?: string;
 }
 
-export interface VisionCard {
+export interface StatementGroup {
   id: string;
-  text: string;
-  bgColor: string;
+  headingLines: string[];
+  items: { id: string; title: string; paragraphs: string[] }[];
 }
 
 export interface ConnectCard {
@@ -142,9 +146,10 @@ export const GIVE_TOWARDS_CARDS: GiveTowardsCard[] = [
 // /connect DATA
 // =========================================================
 export const CONNECT_VIDEO_CONTENT = {
-  heading: "Life is better when you go through it together.",
+  heading: "Grace grows when we share it.",
   description:
-    "Be part of the SOUL family – join a group and team and get connected today.",
+    "Be part of the Charis family – join a home cell, serve on a team and get connected today.",
+  // The transcript below belongs to the current video. Replace them together.
   transcriptLabel: "transcript",
   transcript:
     "Church is a really great place to gather and to meet with people, but it can be easy to get lost in the crowd. And what matters to us here at SOUL Church is that you find your people. Here on our connect page, there are two great ways that you can get involved. We have our groups and we have our dream team. Our groups are Bible study groups or interest groups that happen across the week in various areas of our city. And a great opportunity for you to find some small group community and get into the word of God. And then our dream team. Maybe you have some time, some skill set, some expertise that you really want to devote towards helping to build church. Well, check out this page. We'd love to have you as part of our dream team. And if there's anything that we can do, our team would love to help you find your place.",
@@ -155,84 +160,84 @@ export const CONNECT_VIDEO_CONTENT = {
 
 export const CONNECT_NEW_HERE_CARDS: ConnectCard[] = [
   {
-    id: "soul-path",
-    title: "SOUL Path",
+    id: "first-sunday",
+    title: "First Sunday",
     description:
-      "Your chance to find out more about us, ask questions and meet key members of our team and leadership.",
-    buttonLabel: "Sign Up",
-    buttonHref: "https://soul.churchsuite.com/events/nkbvuidr",
+      "Joining us for the first time? Our main service starts at 10am. Here's what to expect, so you can feel at home from the start.",
+    buttonLabel: "plan a visit",
+    buttonHref: "/contact-us",
   },
   {
-    id: "alpha",
-    title: "Alpha",
+    id: "new-to-faith",
+    title: "New to faith",
     description:
-      "Who is Jesus? Why read the Bible? Why do bad things happen to good people? Register your interest for Alpha to ask the big questions.",
+      "Just said yes to Jesus, or still asking the big questions? We'd love to pray with you and walk with you as you begin.",
+    buttonLabel: "talk to us",
+    buttonHref: emailAbout("New to faith"),
+  },
+  {
+    id: "discipleship",
+    title: "Discipleship",
+    description:
+      "Faith is made to grow. Our disciple-making courses help you know Jesus, understand His Word and live it out every day.",
     buttonLabel: "enquire",
-    buttonHref: "mailto:connections@soulchurch.com",
+    buttonHref: emailAbout("Discipleship courses"),
   },
   {
-    id: "follow-jesus",
-    title: "Follow Jesus",
+    id: "bible-academy",
+    title: "Bible Academy",
     description:
-      "If you’re a new Christian, this is for you. Our seven-session course will help you learn and grow on your faith journey.",
-    buttonLabel: "Sign up",
-    buttonHref: "https://soul.churchsuite.com/events/blnt9kkn",
-  },
-  {
-    id: "bible-resources",
-    title: "Bible resources",
-    description:
-      "Not sure where to start with the Bible? Find out more about it here and dive right in!",
-    buttonLabel: "learn more",
-    buttonHref: "https://open-this-book.webflow.io/",
+      "Called to lead, or hungry to go deeper? The Charis NLNS Bible Academy, named after our founders, trains pastors and equips leaders to serve their churches well.",
+    buttonLabel: "enquire",
+    buttonHref: emailAbout("Charis NLNS Bible Academy"),
   },
 ];
 
 export const FIND_GROUP_SECTION = {
-  heading: ["find a", "group"] as [string, string],
+  heading: ["Find a", "group"] as [string, string],
   description:
-    "Whether you’re into sewing or cycling, curry or creative, there’s a group here for you. We have special interests, Bible study, social groups and more.",
+    "There's a place for you here. Meet in a home cell on Mondays, join the women on Thursdays or the youth on Fridays, and spend Sunday mornings with the fathers. Come and find your people.",
   buttonLabel: "learn more",
-  buttonHref: "https://online.soulchurch.com/groups",
+  buttonHref: "/church-culture",
   images: [
     {
       id: "group-1",
       src: assetPath("/images/draggable-img-04.png"),
-      alt: "SOUL Church group",
+      alt: "Friends spending time together at church",
       className: "is-1",
     },
     {
       id: "group-2",
       src: assetPath("/images/draggable-img-03.png"),
-      alt: "SOUL Church group",
+      alt: "Friends spending time together at church",
       className: "is-2",
     },
     {
       id: "group-3",
       src: assetPath("/images/draggable-img-05.png"),
-      alt: "SOUL Church group",
+      alt: "Friends spending time together at church",
       className: "is-3",
     },
   ] as DraggableImageItem[],
 };
 
 export const FIND_TEAM_SECTION = {
-  heading: ["find a", "team"] as [string, string],
+  heading: ["Find a", "team"] as [string, string],
   description:
-    "Serving on a team is the best way to meet people and put down roots. Whether you’re into tech, photography, building maintenance, admin or you’re a friendly face, we can help you find your perfect fit!",
-  buttonLabel: "learn more",
-  buttonHref: "https://online.soulchurch.com/teams",
+    "Serving together is one of the best ways to make friends and put down roots. Whether you love to sing, pray, usher or lend a hand in the community, we'll help you find where your gifts fit.",
+  buttonLabel: "join a team",
+  buttonHref: emailAbout("Joining a team"),
   images: [
     {
       id: "team-1",
       src: assetPath("/images/draggable-img-01.png"),
-      alt: "SOUL Church team",
+      alt: "Volunteers serving at church",
       className: "is-4",
     },
     {
       id: "team-2",
       src: assetPath("/images/draggable-img-02.png"),
-      alt: "SOUL Church team",
+      alt: "Volunteers serving at church",
       className: "is-5",
     },
   ] as DraggableImageItem[],
@@ -241,88 +246,187 @@ export const FIND_TEAM_SECTION = {
 // =========================================================
 // /about-us DATA
 // =========================================================
-export const ABOUT_PASTORS = {
-  heading: "Our Pastors",
+export const ABOUT_FOUNDERS = {
+  heading: "Our Founders",
   paragraphs: [
-    "Jon and Chantel met at Bible College in Australia and married in 2006, before moving to Cape Town, South Africa to serve the church there. They returned to Norwich, Jon’s childhood home, in 2014 and launched SOUL Church. They have two beautiful children.",
-    "“We’re passionate about loving God with all our heart, soul, strength, mind and loving our neighbour as ourselves. Whether you’re here for the first time or you call SOUL Church home, we pray you connect with God and discover the unique purpose He has for your life.”",
+    "Charis began in Lufule on 2 April 1989 with about 27 people. It was founded by Dr Ndwammbi Lawrence Khorommbi (1949–2003), a teacher and evangelist from Ha-Rabali in Nzhelele, and his wife, Pastor Ndivhuheni Sophie Khorommbi, who passed on in 2023.",
+    "Their calling was to build a missionary church that preaches to the whole person, and meets sin, poverty, underdevelopment, ignorance and sickness with the grace of God. That calling lives on in our sister churches across Southern Africa, and in the Charis NLNS Bible Academy, which carries their initials. Today, Professor A.E. Nesamvuni is our presiding pastor and leads our headquarters in Lufule, while Pastor Denga serves as General Overseer.",
   ],
   image: assetPath("/images/our-pastors-img.webp"),
-  imageAlt: "Pastors Jon and Chantel",
+  // Placeholder photo: describe the founders here once their own photo is in.
+  imageAlt: "",
 };
 
-export const ABOUT_VISION_CARDS: VisionCard[] = [
+/** Locations and presiding pastors from the church's own documents, with leadership updates from the church. */
+export const SISTER_CHURCHES: ConnectCard[] = [
   {
-    id: "v1",
-    text: "I see a Church that unashamedly proclaims ‘JESUS Hope of the World’.",
-    bgColor: "#f5d232",
+    id: "lufule",
+    title: "Lufule",
+    description:
+      "Our headquarters, and where it all began in 1989. Lufule 1 Village, Thohoyandou, Limpopo. Led by Professor A.E. Nesamvuni, our presiding pastor.",
+    buttonLabel: "directions",
+    buttonHref: CONTACT_INFO.mapsUrl,
   },
   {
-    id: "v2",
-    text: "I see a Church that welcomes everyone HOME into a warm, loving, life giving community where you can belong before you believe.",
-    bgColor: "#80aff5",
+    id: "nzhelele",
+    title: "Nzhelele",
+    description:
+      "Ha-Rabali, Limpopo. Led by Pastor Denga, our General Overseer.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Nzhelele"),
   },
   {
-    id: "v3",
-    text: "I see a worshipping Church whose vibrant songs connect us to the heart of God.",
-    bgColor: "#f2a79b",
+    id: "lunungwi",
+    title: "Lunungwi",
+    description:
+      "Lunungwi, Limpopo. Led by Pastor Tshikhudo.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Lunungwi"),
   },
   {
-    id: "v4",
-    text: "I see a Church where buildings struggle to contain the increase.",
-    bgColor: "#e8e1d8",
+    id: "sidou",
+    title: "Sidou",
+    description:
+      "Sidou, Limpopo. Led by Pastor Mulaudzi.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Sidou"),
   },
   {
-    id: "v5",
-    text: "I see a Church committed to raising, training and empowering the next generation who will go from this place and change the world.",
-    bgColor: "#62b179",
+    id: "tshifudi",
+    title: "Tshifudi",
+    description:
+      "Tshikombole, Limpopo. Led by Pastor Z. Netshifhefhe.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Tshifudi"),
   },
   {
-    id: "v6",
-    text: "I see a church empowered by the Holy Spirit, where God uses ordinary people – The Dream Team – to accomplish the extraordinary.",
-    bgColor: "#f5d232",
+    id: "mpheni",
+    title: "Mpheni",
+    description:
+      "Mpheni, Limpopo. Led by Pastor Netshidzati.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Mpheni"),
   },
   {
-    id: "v7",
-    text: "The Church that I see has Christ at the centre, Jesus is made famous and God gets all the glory.",
-    bgColor: "#80aff5",
+    id: "midrand",
+    title: "Midrand",
+    description:
+      "Midrand, Gauteng. Led by Pastor L. Booi.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Midrand"),
   },
   {
-    id: "v8",
-    text: "I see a Church which is a HOME for the broken, a refuge for the lost and a place of healing for the sick.",
-    bgColor: "#f2a79b",
+    id: "pretoria-west",
+    title: "Pretoria West",
+    description:
+      "Pretoria West, Gauteng. Led by Pastor Raliphata.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Pretoria West"),
   },
   {
-    id: "v9",
-    text: "I see a Church that champions the cause of the local church in our city, our nation and around the world.",
-    bgColor: "#e8e1d8",
+    id: "mozambique",
+    title: "Mozambique",
+    description:
+      "Boane, Mozambique. Led by Pastor J. Chauke.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Mozambique"),
   },
   {
-    id: "v10",
-    text: "I see a multi-generational and multi-cultural Church so young at heart that people from all nations and walks of life find a place of acceptance and family.",
-    bgColor: "#62b179",
+    id: "zambia",
+    title: "Zambia",
+    description:
+      "Kabanana, Lusaka. Led by Pastor K. Chambanenge.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Zambia"),
   },
   {
-    id: "v11",
-    text: "I see a Church where the impossible becomes possible, through a life-giving atmosphere of expectancy and faith.",
-    bgColor: "#f5d232",
+    id: "zimbabwe",
+    title: "Zimbabwe",
+    description:
+      "Kadoma, Zimbabwe. Led by Pastors Gono.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Zimbabwe"),
   },
   {
-    id: "v12",
-    text: "I see a Church whose head is Jesus, whose help is the Holy Spirit and whose focus is the Great Commission.",
-    bgColor: "#80aff5",
+    id: "malawi",
+    title: "Malawi",
+    description:
+      "Chileka, Malawi. Led by Pastor Jerry.",
+    buttonLabel: "get in touch",
+    buttonHref: emailAbout("Charis Malawi"),
+  },
+];
+
+/** The church's official statements. Keep the wording in line with its documents. */
+export const VISION_MISSION_PILLARS: StatementGroup[] = [
+  {
+    id: "vision-mission",
+    headingLines: ["Vision &", "Mission"],
+    items: [
+      {
+        id: "vision",
+        title: "Our Vision",
+        paragraphs: [
+          "We seek to fulfil God's role for us in bringing the gospel to the world by developing every member to his or her full potential in Jesus Christ, within a vision and value-driven environment and a God-centred community.",
+        ],
+      },
+      {
+        id: "mission",
+        title: "Our Mission",
+        paragraphs: [
+          "To establish integrated ministries of outreach, discipleship and development services which encompass the Limpopo Province, with an aim of spreading to the continent and the world.",
+          "To be a model Spirit-empowered cell church that provides quality pastoral training and equipping resources for other churches in our province, country, continent and the world.",
+        ],
+      },
+    ],
   },
   {
-    id: "v13",
-    text: "The Church that I see could well be our Church, SOUL Church.",
-    bgColor: "#f2a79b",
+    id: "pillars",
+    headingLines: ["Our", "Pillars"],
+    items: [
+      {
+        id: "worship",
+        title: "Worship",
+        paragraphs: [
+          "To worship God in truth and in Spirit.",
+        ],
+      },
+      {
+        id: "evangelism",
+        title: "Evangelism",
+        paragraphs: [
+          "To communicate God's Word through evangelism.",
+        ],
+      },
+      {
+        id: "discipleship",
+        title: "Discipleship",
+        paragraphs: [
+          "To educate God's people through discipleship.",
+        ],
+      },
+      {
+        id: "fellowship",
+        title: "Fellowship",
+        paragraphs: [
+          "To build a growing, strong fellowship by incorporating new members into our church family.",
+        ],
+      },
+      {
+        id: "service",
+        title: "Service",
+        paragraphs: [
+          "To serve the world through Develop Africa Focus.",
+        ],
+      },
+    ],
   },
 ];
 
 // =========================================================
-// /church-life DATA
+// /church-culture DATA
 // =========================================================
-export interface ChurchLifeCard {
+export interface ChurchCultureCard {
   id: string;
   anchorId: string;
   buttonLabel: string;
@@ -338,101 +442,100 @@ export interface ChurchLifeCard {
   shadowClass: string;
 }
 
-export const CHURCH_LIFE_INTRO = {
-  heading: "Church life",
+export const CHURCH_CULTURE_INTRO = {
+  heading: "Church culture",
   description:
-    "There’s so much more to church than Sunday services. We’re a family, a community, where people of all ages can find a home. Read on to find out about some of the things that happen in our church – on Sundays and during the week.",
+    "Sunday is just the start. All week long we pray together, meet in homes and cheer each other on in faith. We're a family where every generation has a place. Here's what that looks like, and how you can be part of it.",
 };
 
-export const CHURCH_LIFE_CARDS: ChurchLifeCard[] = [
+export const CHURCH_CULTURE_CARDS: ChurchCultureCard[] = [
   {
-    id: "soul-kids",
-    anchorId: "Soul-Kids",
-    buttonLabel: "soul kids",
-    title: "SOUL Kids",
+    id: "home-cells",
+    anchorId: "home-cells",
+    buttonLabel: "home cells",
+    title: "Home Cells",
     description:
-      "For ages 3-11, our SOUL Kids meet on Sundays during the services, with termly Creative nights. There’s a SEN room, a family room for parents with babies, as well as a separate room for breastfeeding. Kids worship together, learn about God’s Word, pray, play games and more. We also give them the chance to serve within the kids’ ministry, so they can grow in their unique gifting.",
+      "Home cells are the heartbeat of Charis. Every Monday we meet in small groups to share God's Word, pray and look out for one another. It's where a big church feels like family, and where faith grows in everyday life. Get in touch and we'll help you find a cell.",
     image: assetPath("/images/church-cards-05.jpg"),
-    primaryLabel: "learn more",
-    primaryHref: "#Soul-Kids",
-    secondaryLabel: "sign up",
-    secondaryHref: "/contact-us",
+    primaryLabel: "find a cell",
+    primaryHref: emailAbout("Home cells"),
+    secondaryLabel: "call us",
+    secondaryHref: CONTACT_INFO.phoneHref,
     indexClass: "is-1",
     shadowClass: "_1",
   },
   {
-    id: "soul-youth",
-    anchorId: "Soul-youth",
-    buttonLabel: "Soul youth",
-    title: "SOUL Youth",
+    id: "youth",
+    anchorId: "youth",
+    buttonLabel: "youth",
+    title: "Charis Youth",
     description:
-      "Meeting during the Sunday morning services and on Friday nights from 7-9pm, SOUL Youth is for ages 11-18. With a service, plus sports, food, games and groups, it’s a great way for teens to connect with God and meet new people.",
+      "Young people meet on Fridays from 5pm to 6pm and on Sundays from 9am to 9:45am. It's a place to worship, make real friends and discover God's purpose for your life. And every June/July there's the PREMACCO Youth Conference!",
     image: assetPath("/images/church-cards-04.jpg"),
-    primaryLabel: "learn more",
-    primaryHref: "https://www.instagram.com/soulyouthuk/?hl=en",
+    primaryLabel: "directions",
+    primaryHref: CONTACT_INFO.mapsUrl,
     secondaryLabel: "email",
-    secondaryHref: "mailto:soulyouth@soulchurch.com",
+    secondaryHref: emailAbout("Charis Youth"),
     indexClass: "is-2",
     shadowClass: "_2",
   },
   {
-    id: "soul-young-adults",
-    anchorId: "Soul-young-adults",
-    buttonLabel: "SOUL young adults",
-    title: "SOUL Young Adults",
+    id: "women",
+    anchorId: "women",
+    buttonLabel: "women",
+    title: "Charis Women",
     description:
-      "For young adults age 18-25 there's YA. With various groups and meet ups, services and even a dedicated conference, there’s plenty happening here. We also offer transport from UEA.",
+      "Every Thursday from 5pm to 6pm, our women gather to worship, pray and encourage one another. Come after a long day and leave with your heart full. You're welcome just as you are.",
     image: assetPath("/images/church-cards-03.jpg"),
-    primaryLabel: "learn more",
-    primaryHref: "https://www.instagram.com/soulyauk/?hl=en",
+    primaryLabel: "directions",
+    primaryHref: CONTACT_INFO.mapsUrl,
     secondaryLabel: "email",
-    secondaryHref: "mailto:info@soulchurch.com",
+    secondaryHref: emailAbout("Women's service"),
     indexClass: "is-3",
     shadowClass: "_3",
   },
   {
-    id: "soul-nursery",
-    anchorId: "Soul-Nursery",
-    buttonLabel: "SOUL NURSERY",
-    title: "SOUL Nursery",
+    id: "conferences",
+    anchorId: "conferences",
+    buttonLabel: "conferences",
+    title: "Conferences",
     description:
-      "Our Ofsted-registered nursery offers a nurturing and caring environment for your little ones in those all-important early years. Visit our page to find out more about us.",
+      "Three times a year we come together as one big family: the Jubilee Celebration in April, the PREMACCO Youth Conference in June/July and the Charis Family Conference in September. Bring the whole household!",
     image: assetPath("/images/soul-nursery-outdoors.webp"),
-    primaryLabel: "learn more",
-    primaryHref: "https://www.facebook.com/soulnursery",
+    primaryLabel: "ask about it",
+    primaryHref: emailAbout("Church conferences"),
     secondaryLabel: "call us",
-    secondaryHref: "tel:+441603439586",
+    secondaryHref: CONTACT_INFO.phoneHref,
     indexClass: "is-4",
     shadowClass: "_4",
   },
   {
-    id: "chapel",
-    anchorId: "Chapel",
-    buttonLabel: "CHAPEL",
-    title: "Chapel",
+    id: "prayer",
+    anchorId: "prayer",
+    buttonLabel: "prayer",
+    title: "Prayer",
     description:
-      "Every Tuesday in term-time, we gather to worship, pray and study the Word, with a particular focus on leadership and lifestyle at 10.30am. Everyone is welcome to come along.",
+      "Everything we do starts on our knees. Join us on Wednesdays and Saturdays from 5pm to 6pm, or on Sundays from 9am to 9:45am before the main service. Need prayer? Send us your request.",
     image: assetPath("/images/church-cards-02.jpg"),
     primaryLabel: "directions",
-    primaryHref: "https://goo.gl/maps/Lqcx99iT5FdrYrJr6",
+    primaryHref: CONTACT_INFO.mapsUrl,
     secondaryLabel: "email",
-    secondaryHref: "mailto:info@soulchurch.com",
+    secondaryHref: emailAbout("Prayer request"),
     indexClass: "is-5",
     shadowClass: "_5",
   },
   {
-    id: "wellbeing-wednesday",
-    anchorId: "Wellbeing-Wednesday",
-    buttonLabel: "Wellbeing wednesday",
-    title: "Wellbeing Wednesday",
-    titleBreak: ["Wellbeing", "Wednesday"],
+    id: "fathers",
+    anchorId: "fathers",
+    buttonLabel: "fathers",
+    title: "Charis Fathers",
     description:
-      "Our wellbeing group meet every Wednesday, with Bible teaching, lunch, a job club, mental health support and more. This is a lovely kind and welcoming group – why not join us and see for yourself?",
+      "Our fathers meet every Sunday from 9am to 9:45am, before the main service. It's a time for men to grow in the Word, strengthen one another and lead their homes with love.",
     image: assetPath("/images/church-cards-01.jpg"),
     primaryLabel: "directions",
-    primaryHref: "https://goo.gl/maps/Lqcx99iT5FdrYrJr6",
+    primaryHref: CONTACT_INFO.mapsUrl,
     secondaryLabel: "email",
-    secondaryHref: "mailto:info@soulchurch.com",
+    secondaryHref: emailAbout("Fathers' ministry"),
     indexClass: "is-6",
     shadowClass: "_6",
   },
@@ -444,9 +547,9 @@ export const CHURCH_LIFE_CARDS: ChurchLifeCard[] = [
 export const CONTACT_VISIT_INTRO = {
   heading: "What’s it like?",
   description:
-    "Whoever you are and wherever you’re from, we want you to feel at home from the moment you walk through the door. So here’s some info on what you can expect when you join us at SOUL Church.",
+    "Lively worship, honest prayer and God's Word for real life. Whoever you are and whatever your story, there's grace for you here. Here's what to expect when you join us at Charis.",
   image: assetPath("/images/soul-church-auditorium.webp"),
-  imageAlt: "SOUL Church Auditorium",
+  imageAlt: "People talking together at church",
 };
 
 export const VISIT_FAQS: FaqItem[] = [
@@ -454,41 +557,62 @@ export const VISIT_FAQS: FaqItem[] = [
     id: "first-time",
     title: "What will happen my first time?",
     paragraphs: [
-      "When you turn into Mason Road, our friendly Arrivals Team will show you to a suitable parking space (Blue badge parking available). When you come in to SOUL Church, you'll see our cafe and a central atrium where people can hang out and chat. From here, you can check your kids in to their age groups and come into the main auditorium for the service. Our Host Team will be waiting to show you to your seat. Our services usually last around 90 minutes, and include worship, prayer and a message. We have a family room for those with babies and toddlers and a private breastfeeding area. You'll be able to watch the service on screen from these rooms, so you won't miss anything.",
+      "You'll find us in Lufule 1 Village, Thohoyandou. Our main service runs from 10am to 12:30pm every Sunday, with worship, prayer and a message from the Bible.",
+      "Want to come earlier? From 9am to 9:45am there's a prayer service, a youth service and a fathers' service. You're welcome at any of them.",
     ],
+    buttonLabel: "get directions",
+    buttonHref: CONTACT_INFO.mapsUrl,
   },
   {
     id: "what-to-wear",
     title: "What to wear",
     paragraphs: [
-      "Whatever you're comfortable in! With so many people, it can get a bit warm, so layers are always a good idea, but there's no dress code. Some people prefer to come in their jeans or joggers, while others like to dress more smartly. It really doesn't matter - we want you to feel relaxed and at home.",
+      "Come as you are. We're far more interested in meeting you than in what you're wearing.",
     ],
   },
   {
     id: "for-family",
     title: "What do you offer for family?",
     paragraphs: [
-      "We cater for all ages here. If you have a baby in a pram, we have an area of seating where we can take a number of buggies and prams. It's next to our family room, so if you need to pop out with your little one, there's a place where they can play and you can feed them and change nappies. We have a separate area for breastfeeding if you prefer. Our kids' programme runs throughout the service for those aged 3-11 and our youth programme usually runs at the 9am and 11am services for high school ages. SOUL Youth also runs on Friday nights during term time, from 7-9pm.",
+      "On Sundays, the youth and fathers meet at 9am, then the whole family worships together at 10am. During the week, women meet on Thursdays and youth on Fridays, both from 5pm to 6pm.",
+      "Every September we also hold the Charis Family Conference, and we'd love to see your whole household there.",
     ],
   },
   {
     id: "additional-needs",
     title: "What about my child’s additional needs?",
     paragraphs: [
-      "We do have loud music and flashing lights at our services and we know this won't work for every child. We have a dedicated sensory room for our SOUL Champions, and we offer ear defenders to those who might otherwise feel overwhelmed. Our kids' team are experienced in dealing with children with additional needs and we'll work with you to make sure your child feels safe and settled in this new environment. If you've got any questions, please drop us a line at info@soulchurch.com.",
+      "Every child is welcome at Charis. Call or email us before you visit and tell us what helps your child feel safe and settled, so we can talk through what to expect and how we can help.",
     ],
+    buttonLabel: "email us",
+    buttonHref: emailAbout("Visiting with my child"),
+  },
+  {
+    id: "near-me",
+    title: "Is there a Charis near me?",
+    paragraphs: [
+      "Lufule is our headquarters, and we have sister churches across South Africa and beyond:",
+    ],
+    details: [
+      "Our churches",
+      "Limpopo: Lufule, Nzhelele, Tshifudi, Sidou, Lunungwi and Mpheni",
+      "Gauteng: Midrand and Pretoria West",
+      "Beyond South Africa: Mozambique, Zambia, Zimbabwe and Malawi",
+    ],
+    buttonLabel: "see our churches",
+    buttonHref: "/about-us#sister-churches",
   },
 ];
 
 export const ACCESSIBILITY_CARD = {
   heading: "Accessibility and additional needs",
   description:
-    "We have accessible parking on site and all public areas of the building are on the ground floor with no steps. We have facilities for those with sensory issues too. And there's a dedicated private breastfeeding room.",
-  emailHref: "mailto:info@soulchurch.com",
-  phoneHref: "tel:01603-488880",
+    "Grace is for all, and so is church. If you or someone in your family needs help with access, seating or anything else, let us know before you come and we'll talk through how we can help.",
+  emailHref: emailAbout("Accessibility"),
+  phoneHref: CONTACT_INFO.phoneHref,
   maskSvg: assetPath("/images/second-image-mask.svg"),
   image: assetPath("/images/union.jpg"),
-  imageAlt: "Accessible facilities",
+  imageAlt: "People enjoying a church service together",
 };
 
 // =========================================================

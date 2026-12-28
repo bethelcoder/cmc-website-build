@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import SmartLink from "@/components/SmartLink";
 import type { FaqItem } from "@/data/pagesData";
 
 interface FaqAccordionProps {
@@ -82,22 +83,12 @@ export default function FaqAccordion({ items }: FaqAccordionProps) {
                       )}
                     </div>
                     {item.buttonLabel && item.buttonHref && (
-                      <a
+                      <SmartLink
                         href={item.buttonHref}
-                        target={
-                          item.buttonHref.startsWith("mailto:")
-                            ? undefined
-                            : "_blank"
-                        }
-                        rel={
-                          item.buttonHref.startsWith("mailto:")
-                            ? undefined
-                            : "noopener noreferrer"
-                        }
                         className="button m-b-md w-button"
                       >
                         {item.buttonLabel}
-                      </a>
+                      </SmartLink>
                     )}
                   </div>
                 </nav>

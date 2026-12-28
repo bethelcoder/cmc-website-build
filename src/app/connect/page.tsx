@@ -15,9 +15,9 @@ import {
 } from "@/data/pagesData";
 
 export const metadata: Metadata = {
-  title: "Connect — SOUL Church",
+  title: "Connect | Charis Missionary Church",
   description:
-    "Be part of the SOUL family – join a group and team and get connected today.",
+    "Get connected at Charis Missionary Church in Thohoyandou. Join a home cell, grow through discipleship and find a team to serve on.",
 };
 
 export default function ConnectPage() {
@@ -33,7 +33,7 @@ export default function ConnectPage() {
           bgClass="bg-linen"
           sizeClass="is-md"
           image="/images/contact-hero-img.webp"
-          imageAlt="Get connected at SOUL Church"
+          imageAlt="People talking together at church"
         />
         <BottomNav />
 

@@ -460,7 +460,7 @@ export default function BottomNav() {
                               }}
                             />
                             <span className="checkbox-label is-general w-form-label">
-                              I accept Soul Church&apos;s privacy policy
+                              I accept the privacy policy
                             </span>
                           </label>
                           <button type="submit" className="button w-button">

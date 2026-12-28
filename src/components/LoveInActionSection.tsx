@@ -1,10 +1,14 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { MISSION_CONTENT } from "@/data/siteData";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Stylesheet positions for the giant words: top left, middle right, bottom.
+const WORD_POSITIONS = ["is-love", "is-in", "is-action"];
 
 export default function LoveInActionSection() {
   const parentRef = useRef<HTMLDivElement>(null);
@@ -37,47 +41,27 @@ export default function LoveInActionSection() {
         20
       );
 
-      // 27% -> 35%: "our mission is love in action" staggered words
-      const phraseWords = [
-        { sel: ".sp._1", start: 27, end: 30, y: 60 },
-        { sel: ".sp._2", start: 28, end: 31, y: 60 },
-        { sel: ".sp._3", start: 29, end: 32, y: 50 },
-        { sel: ".sp._4", start: 30, end: 33, y: 50 },
-        { sel: ".sp._5", start: 31, end: 34, y: 50 },
-        { sel: ".sp._6", start: 32, end: 35, y: 50 },
-      ];
-      phraseWords.forEach(({ sel, start, end, y }) => {
+      // 27% -> 35%: small centre phrase, word by word
+      gsap.utils.toArray<HTMLElement>(".love-p .sp").forEach((word, i) => {
         tl.fromTo(
-          sel,
-          { opacity: 0, yPercent: y },
-          { opacity: 1, yPercent: 0, duration: end - start, ease: "sine.out" },
-          start
+          word,
+          { opacity: 0, yPercent: 55 },
+          { opacity: 1, yPercent: 0, duration: 3, ease: "sine.out" },
+          27 + i
         );
       });
 
-      // 36% -> 52%: Giant letters "LOVE", "IN", "ACTION"
-      const letters = [
-        { sel: ".sp.l1", start: 36, end: 41, y: 60 },
-        { sel: ".sp.l2", start: 37, end: 42, y: 50 },
-        { sel: ".sp.l3", start: 38, end: 43, y: 40 },
-        { sel: ".sp.l4", start: 39, end: 44, y: 30 },
-        { sel: ".sp.i1", start: 41, end: 46, y: 40 },
-        { sel: ".sp.i2", start: 42, end: 47, y: 40 },
-        { sel: ".sp.a1", start: 43, end: 47, y: 60 },
-        { sel: ".sp.a2", start: 44, end: 48, y: 50 },
-        { sel: ".sp.a3", start: 45, end: 49, y: 45 },
-        { sel: ".sp.a4", start: 46, end: 50, y: 40 },
-        { sel: ".sp.a5", start: 47, end: 51, y: 35 },
-        { sel: ".sp.s6", start: 48, end: 52, y: 30 },
-      ];
-      letters.forEach(({ sel, start, end, y }) => {
-        tl.fromTo(
-          sel,
-          { opacity: 0, yPercent: y },
-          { opacity: 1, yPercent: 0, duration: end - start, ease: "sine.out" },
-          start
-        );
-      });
+      // 36% -> 52%: giant words, letter by letter
+      gsap.utils
+        .toArray<HTMLElement>(".love-in-action-heaidng .sp")
+        .forEach((letter, i) => {
+          tl.fromTo(
+            letter,
+            { opacity: 0, yPercent: 50 },
+            { opacity: 1, yPercent: 0, duration: 5, ease: "sine.out" },
+            36 + i
+          );
+        });
 
       // 52% -> 100%: Circle expands massively to 250em and fades out, container shifts up
       tl.to(
@@ -108,44 +92,37 @@ export default function LoveInActionSection() {
           <div className="sticky-center">
             <div className="love-p-wrap">
               <p className="love-p">
-                <span className="sp _1">our</span>{" "}
-                <span className="sp _2">mission</span>{" "}
-                <span className="sp _3">is</span>
-                <br />
-                <span className="sp _4">love</span>{" "}
-                <span className="sp _5">in</span>{" "}
-                <span className="sp _6">action</span>
+                {MISSION_CONTENT.phrase.map((line, lineIdx) => (
+                  <Fragment key={lineIdx}>
+                    {lineIdx > 0 && <br />}
+                    {line.map((word, wordIdx) => (
+                      <Fragment key={wordIdx}>
+                        <span className="sp">{word}</span>{" "}
+                      </Fragment>
+                    ))}
+                  </Fragment>
+                ))}
               </p>
             </div>
             <div className="circle" />
           </div>
 
-          <div className="text-animation-box is-love">
-            <p className="love-in-action-heaidng is-love">
-              <span className="sp l1">l</span>
-              <span className="sp l2">o</span>
-              <span className="sp l3">v</span>
-              <span className="sp l4">e</span>
-            </p>
-          </div>
-
-          <div className="text-animation-box is-in">
-            <p className="love-in-action-heaidng is-in">
-              <span className="sp i1">i</span>
-              <span className="sp i2">n</span>
-            </p>
-          </div>
-
-          <div className="text-animation-box is-action">
-            <p className="love-in-action-heaidng is-action">
-              <span className="sp a1">a</span>
-              <span className="sp a2">c</span>
-              <span className="sp a3">t</span>
-              <span className="sp a4">i</span>
-              <span className="sp a5">o</span>
-              <span className="sp s6">n</span>
-            </p>
-          </div>
+          {MISSION_CONTENT.words.map((word, wordIdx) => (
+            <div
+              key={word}
+              className={`text-animation-box ${WORD_POSITIONS[wordIdx]}`}
+            >
+              <p
+                className={`love-in-action-heaidng ${WORD_POSITIONS[wordIdx]}`}
+              >
+                {[...word].map((letter, letterIdx) => (
+                  <span key={letterIdx} className="sp">
+                    {letter}
+                  </span>
+                ))}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
       <div className="bottom-cover bg-linen" />

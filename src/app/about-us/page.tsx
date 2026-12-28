@@ -6,14 +6,19 @@ import SubpageHero from "@/components/SubpageHero";
 import BottomNav from "@/components/BottomNav";
 import LoveInActionSection from "@/components/LoveInActionSection";
 import CardSlider from "@/components/CardSlider";
+import StatementListSection from "@/components/StatementListSection";
 import ValuesMarqueeSection from "@/components/ValuesMarqueeSection";
 import Footer from "@/components/Footer";
-import { ABOUT_PASTORS, ABOUT_VISION_CARDS } from "@/data/pagesData";
+import {
+  ABOUT_FOUNDERS,
+  SISTER_CHURCHES,
+  VISION_MISSION_PILLARS,
+} from "@/data/pagesData";
 
 export const metadata: Metadata = {
-  title: "About us — SOUL Church",
+  title: "About Us | Charis Missionary Church",
   description:
-    "Meet Pastors Jon and Chantel and discover the vision and mission of SOUL Church.",
+    "Meet the founders of Charis Missionary Church, started in Lufule, Thohoyandou in 1989, and discover the vision and mission that drive us.",
 };
 
 export default function AboutUsPage() {
@@ -29,7 +34,7 @@ export default function AboutUsPage() {
           bgClass="bg-white"
           sizeClass="is-big"
           image="/images/about-us-hero-img.webp"
-          imageAlt="About SOUL Church"
+          imageAlt="The church gathered for worship"
         />
         <BottomNav />
 
@@ -38,20 +43,20 @@ export default function AboutUsPage() {
           <div className="custom-container">
             <div className="white-component">
               <div className="white-content-wrapper">
-                <h2 className="text-size-h1">{ABOUT_PASTORS.heading}</h2>
+                <h2 className="text-size-h1">{ABOUT_FOUNDERS.heading}</h2>
                 <div className="custom-content-margin">
                   <div>
-                    <p>{ABOUT_PASTORS.paragraphs[0]}</p>
-                    <p className="m-t-sm">{ABOUT_PASTORS.paragraphs[1]}</p>
+                    <p>{ABOUT_FOUNDERS.paragraphs[0]}</p>
+                    <p className="m-t-sm">{ABOUT_FOUNDERS.paragraphs[1]}</p>
                   </div>
                 </div>
               </div>
               <div className="white-image-wrapper">
                 <img
-                  src={ABOUT_PASTORS.image}
+                  src={ABOUT_FOUNDERS.image}
                   loading="lazy"
                   width={579}
-                  alt={ABOUT_PASTORS.imageAlt}
+                  alt={ABOUT_FOUNDERS.imageAlt}
                   className="white-image"
                 />
               </div>
@@ -62,13 +67,15 @@ export default function AboutUsPage() {
         <LoveInActionSection />
 
         <CardSlider
-          heading="The Church that I see"
-          items={ABOUT_VISION_CARDS.map((card) => ({
-            id: card.id,
-            description: card.text,
-            bgColor: card.bgColor,
-          }))}
-          variant="colorful"
+          id="sister-churches"
+          heading="Our churches"
+          items={SISTER_CHURCHES}
+          variant="shrink"
+        />
+
+        <StatementListSection
+          id="vision-mission"
+          groups={VISION_MISSION_PILLARS}
         />
 
         <ValuesMarqueeSection />

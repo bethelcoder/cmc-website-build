@@ -545,7 +545,7 @@ body.no-scroll .nav-bottom-container {
 
 @media only screen and (max-height: 800px) and (min-width: 991px) {
   .give-towards-card {
-    transform: scale(0.85);
+    transform: scale(0.8);
   }
 }
 
@@ -578,7 +578,7 @@ body.no-scroll .nav-bottom-container {
   transform: translate3d(0, -4px, 0);
 }
 
-/* /church-life stacked cards */
+/* /church-culture stacked cards */
 .church-cards-parent {
   pointer-events: none;
 }
@@ -588,10 +588,47 @@ body.no-scroll .nav-bottom-container {
 }
 
 @media only screen and (max-height: 870px) and (min-width: 991px) {
-  .church-cards {
-    transform: scale(0.85);
-  }
   .church-cards .cards-title {
     font-size: 4em;
   }
+}
+
+/* "Find a group / team": standard heading style. min-height keeps the space the
+   photos around it were positioned for. */
+.dragable-heading {
+  z-index: 4;
+  position: relative;
+  align-self: flex-end;
+  min-height: 2.3em;
+  color: var(--black);
+}
+.dragable-heading.is-left {
+  align-self: flex-start;
+}
+.dragable-heading.text-align-right {
+  text-align: right;
+}
+@media screen and (max-width: 991px) {
+  .dragable-heading {
+    min-height: 3.5em;
+  }
+}
+@media screen and (max-width: 767px) {
+  .dragable-heading {
+    min-height: 3.2em;
+  }
+}
+@media screen and (max-width: 479px) {
+  .dragable-heading {
+    min-height: 24vw;
+  }
+}
+
+/* Policy Documents: grow with the content and clear the menu, so the heading is
+   never pushed off the top on short screens. */
+.policy-doc-container {
+  height: auto;
+  min-height: 100vh;
+  padding-top: 15.5em;
+  padding-bottom: 4em;
 }
